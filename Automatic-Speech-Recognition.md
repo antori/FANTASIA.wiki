@@ -16,6 +16,15 @@ The configuration section of the component has the following fields:
   <img src="https://github.com/user-attachments/assets/32528598-bdf1-465e-bc39-3d33b33b5676"/>
 </p>
 
+## Data types
+
+### AzureASREnum
+
+This enum type defines the ASR modes available with the Azure component. Values are:
+
+* ASR_ONESHOT: represents one shot recognition for the ASR_Start function
+* ASR_CONTINUOUS: represents continuous recognition for the ASR_Start function
+
 ## Functions
 
 <p align="center">
