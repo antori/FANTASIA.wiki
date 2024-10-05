@@ -10,3 +10,42 @@ link:https://github.com/antori82/FANTASIA/wiki#installation[Installation]
 ====
 link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition[Azure]
 ====
+
+.Natural Language Understanding
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#azure[Azure]
+====
+
+.Databases
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki/Databases#neo4j[Neo4j]
+====
+
+.Probabilistic Graphical Models
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#bayesian-networks[Bayesian Networks] +
+link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#influence-diagrams[Influence Diagrams]
+====
+
+.Large Language Models
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#shared-functions[Shared functions] +
+link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#ollama[Ollama] +
+link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#groq[Groq] +
+link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#openai[OpenAI]
+====
+
+.Text To Speech
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure[Azure] +
+link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#amazon[Amazon] +
+link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs]
+====
+
+
+
