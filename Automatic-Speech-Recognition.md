@@ -4,17 +4,17 @@ This component provides access to the Automatic Speech Recognition service from 
 
 ## Configuration
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/32528598-bdf1-465e-bc39-3d33b33b5676"/>
+</p>
+
 The configuration section of the component has the following fields:
 
 * Key: specify here secret key you obtained from the Azure Speech Service. Please refer to Microsoft's [documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/index-speech-to-text) to set up your service;
 * Region: specify here the availability region of your Microsoft service;
 * Language: specify here the language code your service is set up for (e.g. en-US, it-IT, etc...)
 * Endpoint [Optional]: in case you are using an Azure custom speech service, you can specify the endpoint here.
-<br/>
-<br/>
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/32528598-bdf1-465e-bc39-3d33b33b5676"/>
-</p>
+
 
 ## Data types
 
