@@ -1,11 +1,12 @@
+.Getting started
+[%collapsible]
+====
+link:https://github.com/antori82/FANTASIA/wiki#introduction[Introduction]
+link:https://github.com/antori82/FANTASIA/wiki#installation[Installation]
+====
+
 .Automatic Speech Recognition
 [%collapsible]
 ====
 link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition[Azure]
-====
-.Main 2
-[%collapsible]
-====
-. link:./subitem3[Subitem 3]
-. link:./subitem4[Subitem 4]
 ====
