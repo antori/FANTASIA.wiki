@@ -1,7 +1,7 @@
 .Automatic Speech Recognition
 [%collapsible]
 ====
-link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition[Automatic Speech Recognition]
+link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition[Azure]
 ====
 .Main 2
 [%collapsible]
