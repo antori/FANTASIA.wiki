@@ -1,8 +1,7 @@
 .Automatic Speech Recognition
 [%collapsible]
 ====
-. link:./subitem1[Subitem 1]
-. link:./subitem2[Subitem 2]
+. link:./subitem1[https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition]
 ====
 .Main 2
 [%collapsible]
