@@ -50,7 +50,7 @@
 .Animation
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure[Azure]
+. link:https://github.com/antori82/FANTASIA/wiki/Animation#nvidia-audio2face[NVidia Audio2Face]
 ====
 
 .Utilities
