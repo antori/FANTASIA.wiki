@@ -1,3 +1,5 @@
+## Installation
+
 To install FANTASIA in your Unreal Engine project, simply copy the FANTASIA folder from this repository in the Plugins folder under your project's root. If you are not using other project specific plugins, you may have to create the Plugins folder yourself. The result is shown in the example image
 <br/>
 <br/>
