@@ -47,5 +47,16 @@
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs]
 ====
 
+.Animation
+[%collapsible]
+====
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure[Azure]
+====
+
+.Utilities
+[%collapsible]
+====
+. https://github.com/antori82/FANTASIA/wiki/Utilities#kernel-density-estimation[Kernel Density Estimation] +
+====
 
 
