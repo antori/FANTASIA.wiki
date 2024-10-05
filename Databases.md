@@ -1,4 +1,4 @@
-# TITLE
+# Neo4j
 
 This component provides access to a remote instance of the Neo4j database using the HTTP port. Support to the Bolt protocol is planned but currently not available.
 
