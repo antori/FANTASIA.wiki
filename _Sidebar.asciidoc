@@ -42,6 +42,7 @@
 .Text To Speech
 [%collapsible]
 ====
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#shared-functions[Shared content] +
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure[Azure] +
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#amazon[Amazon] +
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs]
