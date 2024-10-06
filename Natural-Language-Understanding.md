@@ -55,7 +55,7 @@ The configuration section of the component has the following fields:
   <img src="https://github.com/user-attachments/assets/a4bebc2a-8e1f-4c29-b1b6-14575944c6df"/>
 </p>
 
-## StartNLU
+## NLUStart
 
 This function will start streaming audio from the main microphone to the NLU service for transription and intent/entity recognition.
 
