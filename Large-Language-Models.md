@@ -1,4 +1,4 @@
-# Shared functions
+# Shared content
 
 The FANTASIA components to query Large Language Models (LLMs) share the same set of basic functions and data types to make it easy to switch between one another. 
 
