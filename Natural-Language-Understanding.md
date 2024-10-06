@@ -52,7 +52,7 @@ The configuration section of the component has the following fields:
 # Functions
 
 <p align="center">
-  <img src=""/>
+  <img src="https://github.com/user-attachments/assets/a4bebc2a-8e1f-4c29-b1b6-14575944c6df"/>
 </p>
 
 ## StartNLU
