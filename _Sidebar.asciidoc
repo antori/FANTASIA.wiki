@@ -14,6 +14,7 @@
 .Natural Language Understanding
 [%collapsible]
 ====
+. link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#shared-content[Shared content] +
 . link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#azure[Azure]
 ====
 
