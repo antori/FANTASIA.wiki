@@ -15,11 +15,11 @@ This structure holds information about a single intent recognized by the NLU ser
 
 This structure holds information about a single entity recognized by the NLU service. Its fields are:
 
-Entity: a string representing the entity as it appears in the sentence;
-Type: a string representing the entity type;
-StartIndex: an integer indicating the character number from which the annotation starts;
-EndIndex:  an integer indicating the character number from which the annotation ends;
-Score: a float indicating the confidence of the entity recognition model.
+* Entity: a string representing the entity as it appears in the sentence;
+* Type: a string representing the entity type;
+* StartIndex: an integer indicating the character number from which the annotation starts;
+* EndIndex:  an integer indicating the character number from which the annotation ends;
+* Score: a float indicating the confidence of the entity recognition model.
 
 ### NLUResponseStruct
 
