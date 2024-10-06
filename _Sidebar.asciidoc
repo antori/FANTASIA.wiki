@@ -33,7 +33,7 @@
 .Large Language Models
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#shared-functions[Shared functions] +
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#shared-functions[Shared content] +
 . link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#ollama[Ollama] +
 . link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#groq[Groq] +
 . link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#openai[OpenAI]
