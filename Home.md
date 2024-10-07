@@ -16,3 +16,5 @@ If everything goes well, you should see FANTASIA listed as active in the Plugins
 <p align="center">
  <img src="https://github.com/user-attachments/assets/77a8dcd5-e06f-415d-b852-b400d24bf5a1?raw=true"/>
 </p>
+
+Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=2&ab_channel=FANTASIA) for an example.
