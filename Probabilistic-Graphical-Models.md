@@ -170,7 +170,7 @@ Output:
 
 ## Bayesian Networks
 
-The Bayesian Network object has all the attributes and functions shared with other PGMs. It does not add anything model-specific.
+The Bayesian Network object has all the attributes and functions shared with other PGMs. It does not add anything model-specific. Check out the [video](https://www.youtube.com/watch?v=9yT9V3cxz4M&list=PLghj5cIn1M62KXmk0u8Gk5FBgu99zuH1a&ab_channel=FANTASIA) for an advanced example of how to combine PGMs with the AI system of the Unreal Engine using Behaviour Trees.
 
 ## Influence Diagrams
 
