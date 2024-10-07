@@ -81,7 +81,7 @@ The configuration section of the component has the following fields:
 
 # OpenAI
 
-The OpenAI component provides access to the models provided by OpenaI.
+The OpenAI component provides access to the models provided by OpenaI. Check out the [video](https://www.youtube.com/watch?v=MMluEH7ciyo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=7&ab_channel=FANTASIA) for an example.
 
 ## Configuration
 
