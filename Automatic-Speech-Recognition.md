@@ -1,6 +1,6 @@
 # Azure
 
-This component provides access to the Automatic Speech Recognition service from Microsoft Azure. It supports both continuous and one shot recognition in multiple languages.
+This component provides access to the Automatic Speech Recognition service from Microsoft Azure. It supports both continuous and one shot recognition in multiple languages. Check out the [video](https://www.youtube.com/watch?v=IpeoVG7D9gw&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=4&ab_channel=FANTASIA) to see how to combine ASR with database querying.
 
 ## Configuration
 
