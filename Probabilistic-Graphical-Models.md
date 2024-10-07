@@ -174,7 +174,7 @@ The Bayesian Network object has all the attributes and functions shared with oth
 
 ## Influence Diagrams
 
-Influence Diagrams are an extension of Bayesian Networks for decision making, even in sequential decision problems. They add model-specific functions to handle decision and utility nodes.
+Influence Diagrams are an extension of Bayesian Networks for decision making, even in sequential decision problems. They add model-specific functions to handle decision and utility nodes. Check out the [video](https://www.youtube.com/watch?v=bR-XuCOLLbA&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=8&ab_channel=FANTASIA) for an example.
 
 TO BE UPDATED AFTER OBJECT RESTRUCTURING
 
