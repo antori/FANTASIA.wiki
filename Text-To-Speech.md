@@ -70,7 +70,7 @@ The configuration section of the component has the following fields:
 
 # Amazon
 
-The AWSPolly component allows to call Amazon Polly service for Speech Synthesis. Since Amazon Polly provides text alignment information, too, specific functions are implemented in this component.
+The AWSPolly component allows to call Amazon Polly service for Speech Synthesis. Since Amazon Polly provides text alignment information, too, specific functions are implemented in this component. Check out the [video](https://www.youtube.com/watch?v=jHWRiIPh2f4&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=6&ab_channel=FANTASIA) for an example.
 
 ## Configuration
 
