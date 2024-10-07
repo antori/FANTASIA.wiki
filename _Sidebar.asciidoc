@@ -27,6 +27,7 @@
 .Probabilistic Graphical Models
 [%collapsible]
 ====
+. link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#shared-content[Shared Content] +
 . link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#bayesian-networks[Bayesian Networks] +
 . link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#influence-diagrams[Influence Diagrams]
 ====
