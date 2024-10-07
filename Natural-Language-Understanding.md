@@ -31,7 +31,7 @@ This structure holds an NLU interpretation in terms of recognized intents and en
 
 # Azure
 
-This component allows to call the Azure Conversational Language Understanding (CLU) service, which is already integrated with the ASR service. This way, starting the NLU service also starts the ASR service using the main microphone, reducing latency.
+This component allows to call the Azure Conversational Language Understanding (CLU) service, which is already integrated with the ASR service. This way, starting the NLU service also starts the ASR service using the main microphone, reducing latency. Check out the [video](https://www.youtube.com/watch?v=TtGgkT1A1aQ&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=5&ab_channel=FANTASIA) for an example.
 
 ## Configuration
 
