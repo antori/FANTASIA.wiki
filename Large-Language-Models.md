@@ -51,6 +51,11 @@ Data:
 * GPT Response: the answer provided by the LLM;
 * Role: a string representing the role specified by the LLM to interpret its answer.
 
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/f3e80023-5423-42a4-9de5-e886182dac1e"/>
+</p>
+
 ### Incoming GPTStreamResponse
 
 This event fires when the LLM has provided the next chunk of its answer.
