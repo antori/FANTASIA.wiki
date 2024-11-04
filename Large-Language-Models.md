@@ -4,7 +4,7 @@ The FANTASIA components to query Large Language Models (LLMs) share the same set
 
 ## Data types
 
-### ChatGPTRoleTypeEnum
+### GPTRoleTypeEnum
 
 This enum type defines the set of roles that can be used in a GPT based query. Values are:
 
@@ -17,38 +17,49 @@ This enum type defines the set of roles that can be used in a GPT based query. V
 
 This structure defines a chat turn. Its fields are:
 
-* Role: a ChatGPTRoleTypeEnum indicating the role for the described turn;
+* Role: a GPTRoleTypeEnum indicating the role for the described turn;
 * Content: a string representing the turn content.
 
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/a5930002-91ed-4c3c-b63e-859ee699900d"/>
+  <img src="https://github.com/user-attachments/assets/b3f1f60b-d70a-41dd-b152-d55c47f36b2b"/>
 </p>
 
-### GetChatGPTCompletion
+### GetGPTCompletion
 
 This function queries the LLM with the provided chat history, prompt and model.
 
 Input:
 
 * Messages: a list of chat turns preceding the current one;
-* Model: a string representing the model to be queried.
+* Model: a string representing the model to be queried;
+* Stream: a boolean indicating whether to work in stream mode.
 
 ## Events
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3a96f3af-738c-40fa-a02c-89b20c4436c3"/>
+  <img src="https://github.com/user-attachments/assets/b0fd827f-c760-40f8-b5b3-6ac9bc42c0fc"/>
 </p>
 
-### Incoming ChatGPTCompletion
+### Incoming GPTResponse
 
 This event fires when the LLM has provided its answer.
 
 Data:
 
-* ChatGPT Response: the answer provided by the LLM;
+* GPT Response: the answer provided by the LLM;
 * Role: a string representing the role specified by the LLM to interpret its answer.
+
+### Incoming GPTStreamResponse
+
+This event fires when the LLM has provided the next chunk of its answer.
+
+Data:
+
+* GPT Response: the answer chunk provided by the LLM;
+* Role: a string representing the role specified by the LLM to interpret its answer;
+* End Stream: a boolean indicating whether this is the last chunk.
 
 # Ollama
 
