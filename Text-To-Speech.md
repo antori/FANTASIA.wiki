@@ -14,7 +14,7 @@ This structure holds timing information for synthesized speech segments, like wo
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/3cb85ff7-90a1-4579-8a11-79ede99b3a7e"/>
+  <img src="https://github.com/user-attachments/assets/c02bc525-42ce-49a0-92d1-7a7d58bae38d"/>
 </p>
 
 ### TTS Start
@@ -30,6 +30,15 @@ Input:
 ### Get Sound
 
 This function returns the sythesized audio associated with the specified ID.
+
+Input:
+
+* Target: the component through which to obtain the synthesized audio;
+* ID: the ID of the synthesized audio to retrieve.
+
+### Get Raw Sound
+
+This function returns the sythesized audio associated with the specified ID as an array of floats. This is mainly intended to communicate with the Audio2Face component after changes that occurred in Unreal 5.5.
 
 Input:
 
