@@ -2,6 +2,8 @@
 
 The NVidia Audio2Face component allows to connect to a locally running instance of NVidia Audio2Face to stream audio from inside Unreal. The NVidia ACE plugin can, then, be used to stream back synchronized audio and lipsync animations.
 
+> **Note**: Audio2Face integration is also available directly through the **RESTTTSComponent** (see [Text To Speech](https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#rest-tts-generic)), which can stream synthesized audio to Audio2Face during TTS synthesis for seamless lip-sync animation.
+
 ## Configuration
 
 <p align="center">

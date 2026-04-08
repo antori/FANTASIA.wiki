@@ -1,6 +1,6 @@
 # Neo4j
 
-This component provides access to a remote instance of the Neo4j database using the HTTP port. Support to the Bolt protocol is planned but currently not available. Check out the [video](https://www.youtube.com/watch?v=3WzHU4pFIPo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=3&ab_channel=FANTASIA) for an example.
+This component provides access to a remote instance of the Neo4j graph database using the native Bolt binary protocol over TCP or WebSocket. This provides efficient, direct communication with Neo4j without the overhead of HTTP. Check out the [video](https://www.youtube.com/watch?v=3WzHU4pFIPo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=3&ab_channel=FANTASIA) for an example.
 
 ## Configuration
 
@@ -10,11 +10,11 @@ This component provides access to a remote instance of the Neo4j database using 
 
 The configuration section of the component has the following fields:
 
-* Endpoint: address the Neo4j instance is running on, including protocol (e.g. "http://localhost")
-* Port: the Neo4j HTTP port (Default: 7474)
+* Endpoint: the hostname or address of the Neo4j instance (e.g. "localhost")
+* Port: the Neo4j Bolt port (Default: 7687)
 * User: the Neo4j instance username
 * Password: the Neo4j instance password
-* Use V4: activate this to use Neo4j 4.x (support to Neo4j 4 will be discontinued with the FANTASIA release for Unreal Engine 5.5)
+* UseSSL: when enabled, uses TCP+TLS (OpenSSL) instead of WebSocket transport for the Bolt connection (Default: false)
 
 ## Data types
 
