@@ -3,6 +3,7 @@
 This Wiki documents the features available in the Framework for Advanced Natural Tools and Applications with Social Interactive Agents (FANTASIA), an Unreal Engine 5.6 plugin to support Metahumans with Conversational Artificial Intelligence (AI). The plugin can be used for both simple applications relying entirely on Large Language Models (LLMs) or to explore Linguistically Motivated Conversational AI to build systems that are explainable by design. This is the research that is being conducted at the University of Naples Federico II.
 
 FANTASIA provides components for:
+
 * **Speech Recognition** -- Local ASR via Whisper (whisper.cpp) with GPU acceleration
 * **Natural Language Understanding** -- Intent and entity recognition
 * **Large Language Models** -- Unified OpenAI-compatible interface supporting OpenAI, Groq, Ollama, LM Studio, vLLM, plus LangGraph agent conversations
