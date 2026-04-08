@@ -69,7 +69,7 @@
 .Animation
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Animation#nvidia-audio2face[NVidia Audio2Face]
+. link:https://github.com/antori82/FANTASIA/wiki/Animation[Animation]
 ====
 
 .Utilities

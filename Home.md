@@ -12,7 +12,7 @@ FANTASIA provides components for:
 * **Machine Learning** -- SVM classification and regression via LibSVM
 * **Logic Programming** -- Embedded SWI-Prolog engine
 * **Graph Databases** -- Neo4j integration via native Bolt protocol
-* **Animation** -- NVidia Audio2Face lip-sync
+* **Animation** -- Audio2Face lip-sync via RESTTTSComponent (standalone component removed; use NVidia's official ACE plugin)
 
 # Installation
 

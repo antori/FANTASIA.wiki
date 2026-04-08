@@ -817,25 +817,6 @@ def gen_all():
     img.save(os.path.join(OUT, "kde_functions.png"))
     print("  kde_functions.png")
 
-    # ─── AUDIO2FACE: config + function
-
-    img = draw_config_panel("NVidia Audio2Face", [
-        ("Configuration", [
-            ("Player A2F Name", "", "text"),
-            ("URL", "localhost:50051", "text"),
-        ]),
-    ])
-    img.save(os.path.join(OUT, "audio2face_config.png"))
-    print("  audio2face_config.png")
-
-    img = draw_blueprint_canvas([
-        ("Send Audio", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Soundwave", PIN_OBJECT, False)],
-         [("", E, True)]),
-    ], canvas_w=300)
-    img.save(os.path.join(OUT, "audio2face_functions.png"))
-    print("  audio2face_functions.png")
-
     print(f"\nDone! Generated {len(os.listdir(OUT))} images in {OUT}")
 
 
