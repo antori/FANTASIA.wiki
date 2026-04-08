@@ -5,14 +5,17 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "images")
 os.makedirs(OUT, exist_ok=True)
 
+# ── Scale factor for high-res output ──────────────────────────────────
+S = 2  # 2x resolution
+
 # ── Fonts ──────────────────────────────────────────────────────────────
 FONT_PATH = "C:/Windows/Fonts/segoeui.ttf"
 FONT_BOLD = "C:/Windows/Fonts/segoeuib.ttf"
 def font(size):
-    return ImageFont.truetype(FONT_PATH, size)
+    return ImageFont.truetype(FONT_PATH, int(size * S))
 def font_bold(size):
     try:
-        return ImageFont.truetype(FONT_BOLD, size)
+        return ImageFont.truetype(FONT_BOLD, int(size * S))
     except:
         return font(size)
 
@@ -65,12 +68,13 @@ def draw_config_panel(title, sections, width=560):
     sections: list of (section_name, [(label, value, type), ...])
     type: 'text', 'bool', 'enum', 'int', 'float', 'multiline', 'map'
     """
-    ROW_H = 26
-    SECTION_H = 28
-    PADDING = 8
-    LABEL_X = 16
-    VALUE_X = width // 2 + 10
-    VALUE_W = width - VALUE_X - 12
+    width = width * S
+    ROW_H = 26 * S
+    SECTION_H = 28 * S
+    PADDING = 8 * S
+    LABEL_X = 16 * S
+    VALUE_X = width // 2 + 10 * S
+    VALUE_W = width - VALUE_X - 12 * S
 
     # Calculate total height
     total_rows = sum(len(fields) for _, fields in sections)
@@ -90,8 +94,8 @@ def draw_config_panel(title, sections, width=560):
         # Section header
         d.rectangle([0, y, width, y + SECTION_H], fill=HEADER_BG)
         d.line([0, y, width, y], fill=(65, 65, 65))
-        d.text((LABEL_X, y + 6), "\u25BC", fill=ARROW_COL, font=f_arrow)
-        d.text((LABEL_X + 16, y + 6), sec_name, fill=TEXT_HEADER, font=f_header)
+        d.text((LABEL_X, y + 6*S), "\u25BC", fill=ARROW_COL, font=f_arrow)
+        d.text((LABEL_X + 16*S, y + 6*S), sec_name, fill=TEXT_HEADER, font=f_header)
         y += SECTION_H
 
         for label, value, ftype in fields:
@@ -101,38 +105,45 @@ def draw_config_panel(title, sections, width=560):
             d.line([0, y, width, y], fill=(38, 38, 38))
 
             # Label
-            d.text((LABEL_X + 16, y + 5), label, fill=TEXT_LABEL, font=f_label)
+            d.text((LABEL_X + 16*S, y + 5*S), label, fill=TEXT_LABEL, font=f_label)
 
             # Value field
             fx = VALUE_X
-            fy = y + 3
+            fy = y + 3*S
             fw = VALUE_W
-            fh = ROW_H - 6
+            fh = ROW_H - 6*S
 
             if ftype == "bool":
-                # Checkbox
-                cx = fx + 2
-                cy = fy + 2
-                cs = fh - 4
-                d.rectangle([cx, cy, cx + cs, cy + cs], outline=FIELD_BORDER, fill=FIELD_BG)
+                # UE5-style checkbox: rounded rect with white checkmark
+                cs = fh - 2*S
+                cx = fx + 2*S
+                cy = fy + 1*S
+                d.rounded_rectangle([cx, cy, cx + cs, cy + cs], radius=2*S, outline=FIELD_BORDER, fill=FIELD_BG)
                 if value.lower() in ("true", "yes", "1"):
-                    d.text((cx + 2, cy - 2), "\u2713", fill=ACCENT, font=font(cs - 2))
+                    # Draw a proper checkmark with lines
+                    d.rounded_rectangle([cx, cy, cx + cs, cy + cs], radius=2*S, outline=(80, 80, 80), fill=(40, 40, 40))
+                    # Checkmark path: start bottom-left, go to bottom-center, then up-right
+                    mx, my = cx + cs * 0.22, cy + cs * 0.52
+                    bx, by = cx + cs * 0.42, cy + cs * 0.75
+                    ex, ey = cx + cs * 0.82, cy + cs * 0.25
+                    lw = max(2, S)
+                    d.line([(mx, my), (bx, by), (ex, ey)], fill=(255, 255, 255), width=lw + 1)
             elif ftype == "enum":
                 d.rectangle([fx, fy, fx + fw, fy + fh], fill=FIELD_BG, outline=FIELD_BORDER)
-                d.text((fx + 4, fy + 1), value, fill=TEXT_VALUE, font=f_value)
+                d.text((fx + 4*S, fy + 1*S), value, fill=TEXT_VALUE, font=f_value)
                 # Dropdown arrow
-                ax = fx + fw - 14
-                d.text((ax, fy + 1), "\u25BC", fill=TEXT_DIM, font=font(8))
+                ax = fx + fw - 14*S
+                d.text((ax, fy + 1*S), "\u25BC", fill=TEXT_DIM, font=font(8))
             elif ftype == "multiline":
-                mh = fh + 12
+                mh = fh + 12*S
                 d.rectangle([fx, fy, fx + fw, fy + mh], fill=FIELD_BG, outline=FIELD_BORDER)
-                d.text((fx + 4, fy + 1), value[:40] + ("..." if len(value) > 40 else ""), fill=TEXT_VALUE, font=f_value)
+                d.text((fx + 4*S, fy + 1*S), value[:40] + ("..." if len(value) > 40 else ""), fill=TEXT_VALUE, font=f_value)
             elif ftype == "map":
                 d.rectangle([fx, fy, fx + fw, fy + fh], fill=FIELD_BG, outline=FIELD_BORDER)
-                d.text((fx + 4, fy + 1), "0 Map elements", fill=TEXT_DIM, font=f_value)
+                d.text((fx + 4*S, fy + 1*S), "0 Map elements", fill=TEXT_DIM, font=f_value)
             else:
                 d.rectangle([fx, fy, fx + fw, fy + fh], fill=FIELD_BG, outline=FIELD_BORDER)
-                d.text((fx + 4, fy + 1), str(value), fill=TEXT_VALUE, font=f_value)
+                d.text((fx + 4*S, fy + 1*S), str(value), fill=TEXT_VALUE, font=f_value)
 
             y += ROW_H
             row_idx += 1
@@ -152,69 +163,68 @@ def draw_bp_node(d, x, y, name, node_type, inputs, outputs, compact=False):
     inputs/outputs: [(pin_name, pin_color, is_exec), ...]
     Returns (width, height) of the node.
     """
-    PIN_R = 5
-    ROW_H = 22
-    HEADER_H = 28
-    PAD_X = 14
+    PIN_R = 5 * S
+    ROW_H = 22 * S
+    HEADER_H = 28 * S
+    PAD_X = 14 * S
     f_title = font_bold(12)
     f_pin = font(10)
 
     max_pins = max(len(inputs), len(outputs))
-    node_h = HEADER_H + max_pins * ROW_H + 8
+    node_h = HEADER_H + max_pins * ROW_H + 8 * S
     if compact:
-        node_h = HEADER_H + max(len(inputs), len(outputs)) * ROW_H + 4
+        node_h = HEADER_H + max(len(inputs), len(outputs)) * ROW_H + 4 * S
 
     # Measure text widths
     in_widths = [d.textlength(p[0], font=f_pin) for p in inputs] if inputs else [0]
     out_widths = [d.textlength(p[0], font=f_pin) for p in outputs] if outputs else [0]
     name_lines = name.split("\n")
     title_w = max(d.textlength(line, font=f_title) for line in name_lines)
-    extra_header = (len(name_lines) - 1) * 14
+    extra_header = (len(name_lines) - 1) * 14 * S
 
-    min_w = max(title_w + 50, max(in_widths) + max(out_widths) + 70, 160)
+    min_w = max(title_w + 50*S, max(in_widths) + max(out_widths) + 70*S, 160*S)
     node_w = int(min_w)
     node_h += extra_header
 
     # Node body
-    d.rounded_rectangle([x, y, x + node_w, y + node_h], radius=6, fill=(22, 22, 22), outline=NODE_BORDER)
+    d.rounded_rectangle([x, y, x + node_w, y + node_h], radius=6*S, fill=(22, 22, 22), outline=NODE_BORDER)
 
     # Header
     hdr_color = FUNC_HEADER if node_type == "function" else (EVENT_HEADER if node_type == "event" else PURE_HEADER)
     hdr_h = HEADER_H + extra_header
-    d.rounded_rectangle([x, y, x + node_w, y + hdr_h], radius=6, fill=hdr_color)
-    d.rectangle([x, y + hdr_h - 8, x + node_w, y + hdr_h], fill=hdr_color)
+    d.rounded_rectangle([x, y, x + node_w, y + hdr_h], radius=6*S, fill=hdr_color)
+    d.rectangle([x, y + hdr_h - 8*S, x + node_w, y + hdr_h], fill=hdr_color)
 
     # Icon
     icon = "f" if node_type == "function" else ("E" if node_type == "event" else "=")
     icon_col = (255, 255, 255) if node_type != "pure" else (200, 255, 200)
-    d.text((x + 10, y + 6), icon, fill=icon_col, font=font_bold(13))
+    d.text((x + 10*S, y + 6*S), icon, fill=icon_col, font=font_bold(13))
     for li, line in enumerate(name_lines):
-        d.text((x + 26, y + 6 + li * 14), line, fill=(255, 255, 255), font=f_title)
+        d.text((x + 26*S, y + 6*S + li * 14*S), line, fill=(255, 255, 255), font=f_title)
 
     # Input pins
-    py = y + hdr_h + 6
+    py = y + hdr_h + 6*S
     for pin_name, pin_color, is_exec in inputs:
-        px = x + 2
+        px = x + 2*S
         if is_exec:
-            # Exec pin — triangle
-            pts = [(px, py + PIN_R - 4), (px + 8, py + PIN_R), (px, py + PIN_R + 4)]
+            pts = [(px, py + PIN_R - 4*S), (px + 8*S, py + PIN_R), (px, py + PIN_R + 4*S)]
             d.polygon(pts, fill=pin_color)
         else:
-            d.ellipse([px, py + PIN_R - 4, px + 8, py + PIN_R + 4], fill=pin_color, outline=(80, 80, 80))
-        d.text((px + 14, py), pin_name, fill=TEXT_LABEL, font=f_pin)
+            d.ellipse([px, py + PIN_R - 4*S, px + 8*S, py + PIN_R + 4*S], fill=pin_color, outline=(80, 80, 80))
+        d.text((px + 14*S, py), pin_name, fill=TEXT_LABEL, font=f_pin)
         py += ROW_H
 
     # Output pins
-    py = y + hdr_h + 6
+    py = y + hdr_h + 6*S
     for pin_name, pin_color, is_exec in outputs:
-        px = x + node_w - 2
+        px = x + node_w - 2*S
         if is_exec:
-            pts = [(px - 8, py + PIN_R - 4), (px, py + PIN_R), (px - 8, py + PIN_R + 4)]
+            pts = [(px - 8*S, py + PIN_R - 4*S), (px, py + PIN_R), (px - 8*S, py + PIN_R + 4*S)]
             d.polygon(pts, fill=pin_color)
         else:
-            d.ellipse([px - 8, py + PIN_R - 4, px, py + PIN_R + 4], fill=pin_color, outline=(80, 80, 80))
+            d.ellipse([px - 8*S, py + PIN_R - 4*S, px, py + PIN_R + 4*S], fill=pin_color, outline=(80, 80, 80))
         tw = d.textlength(pin_name, font=f_pin)
-        d.text((px - 14 - tw, py), pin_name, fill=TEXT_LABEL, font=f_pin)
+        d.text((px - 14*S - tw, py), pin_name, fill=TEXT_LABEL, font=f_pin)
         py += ROW_H
 
     return node_w, node_h
@@ -226,26 +236,27 @@ def draw_blueprint_canvas(nodes_spec, canvas_w=700, padding=30):
 
     nodes_spec: [(name, type, inputs, outputs), ...]
     """
+    canvas_w = canvas_w * S
+    padding = padding * S
     # First pass: measure nodes
     tmp = Image.new("RGB", (1, 1))
     tmp_d = ImageDraw.Draw(tmp)
     measurements = []
     for name, ntype, inputs, outputs in nodes_spec:
-        # Estimate dimensions
         f_title = font_bold(12)
         f_pin = font(10)
         name_lines = name.split("\n")
-        extra_hdr = (len(name_lines) - 1) * 14
+        extra_hdr = (len(name_lines) - 1) * 14 * S
         max_pins = max(len(inputs), len(outputs))
-        h = 28 + extra_hdr + max_pins * 22 + 8
+        h = 28*S + extra_hdr + max_pins * 22*S + 8*S
         in_w = max([tmp_d.textlength(p[0], font=f_pin) for p in inputs] + [0]) if inputs else 0
         out_w = max([tmp_d.textlength(p[0], font=f_pin) for p in outputs] + [0]) if outputs else 0
         title_w = max(tmp_d.textlength(line, font=f_title) for line in name_lines)
-        w = int(max(title_w + 50, in_w + out_w + 70, 160))
+        w = int(max(title_w + 50*S, in_w + out_w + 70*S, 160*S))
         measurements.append((w, h))
 
     # Layout: place nodes side by side with spacing
-    gap = 30
+    gap = 30 * S
     total_w = sum(m[0] for m in measurements) + gap * (len(measurements) - 1) + padding * 2
     max_h = max(m[1] for m in measurements) + padding * 2
     canvas_w = max(canvas_w, total_w)
@@ -254,11 +265,13 @@ def draw_blueprint_canvas(nodes_spec, canvas_w=700, padding=30):
     d = ImageDraw.Draw(img)
 
     # Grid lines
-    for gx in range(0, canvas_w, 16):
-        col = GRID_LINE2 if gx % 128 == 0 else GRID_LINE
+    gs = 16 * S
+    gs2 = 128 * S
+    for gx in range(0, canvas_w, gs):
+        col = GRID_LINE2 if gx % gs2 == 0 else GRID_LINE
         d.line([gx, 0, gx, max_h], fill=col)
-    for gy in range(0, max_h, 16):
-        col = GRID_LINE2 if gy % 128 == 0 else GRID_LINE
+    for gy in range(0, max_h, gs):
+        col = GRID_LINE2 if gy % gs2 == 0 else GRID_LINE
         d.line([0, gy, canvas_w, gy], fill=col)
 
     # Draw nodes
