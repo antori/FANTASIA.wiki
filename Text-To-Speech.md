@@ -13,9 +13,9 @@ This structure holds timing information for synthesized speech segments, like wo
 
 ## Functions
 
-### TTS Start
+### TTS Start (TTSSynthesize)
 
-This function starts the synthesis process with the TTS service of choice.
+This function starts the synthesis process with the TTS service of choice. The C++ function name is `TTSSynthesize`; its Blueprint Display Name is "TTS Start".
 
 Input:
 
@@ -23,18 +23,18 @@ Input:
 * Text: the content to be synthesized. You can either send a simple sentence or use SSML tags to control the synthesis;
 * ID: the ID to store the synthesized audio for later retrieval (useful for pre-synthesis).
 
-### Get Sound
+### Get Sound (TTSGetSound)
 
-This function returns the synthesized audio associated with the specified ID as a USoundWaveProcedural.
+This function returns the synthesized audio associated with the specified ID as a `USoundWaveProcedural`.
 
 Input:
 
 * Target: the component through which to obtain the synthesized audio;
 * ID: the ID of the synthesized audio to retrieve.
 
-### Get Raw Sound
+### Get Raw Sound (TTSGetRawSound)
 
-This function returns the synthesized audio associated with the specified ID as a raw byte array. This is mainly intended for integration with Audio2Face or other audio processing pipelines.
+This function returns the synthesized audio associated with the specified ID as a raw byte array (`TArray<uint8>`). This is mainly intended for integration with Audio2Face or other audio processing pipelines.
 
 Input:
 

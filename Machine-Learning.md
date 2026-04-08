@@ -45,7 +45,7 @@ A single sample for training or prediction:
 
 - `sampleID` (FString) -- Identifier for the sample
 - `CLFclass` (double) -- Numeric class label (used for training)
-- `features` (array of float) -- Feature vector
+- `features` (array of double) -- Feature vector
 
 ### FCLFResult
 

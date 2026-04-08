@@ -13,7 +13,7 @@ This enum type lists all the possible types of node in a Bayesian Network. Value
 * AND: indicates an aGrUM AND aggregator;
 * COUNT: indicates an aGrUM COUNT aggregator;
 * EXISTS: indicates an aGrUM EXISTS aggregator;
-* FORALL:: indicates an aGrUM FORALL aggregator;
+* FORALL: indicates an aGrUM FORALL aggregator;
 * MAX: indicates an aGrUM MAX aggregator;
 * MEDIAN: indicates an aGrUM MEDIAN aggregator;
 * MIN: indicates an aGrUM MIN aggregator. 

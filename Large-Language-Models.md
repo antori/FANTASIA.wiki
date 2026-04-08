@@ -202,6 +202,7 @@ The configuration section of the component has the following fields:
 
 * Endpoint: the address of the server running Ollama (e.g. "localhost")
 * Port: the port Ollama is listening to (Default value: 11434)
+* Default model: llama3
 
 # Groq (Deprecated)
 
@@ -218,6 +219,7 @@ The Groq component provides access to the accelerated inference service provided
 The configuration section of the component has the following fields:
 
 * Key: the secret key of your Groq subscription
+* Default model: llama3-8b-8192
 
 # OpenAI (Deprecated)
 
@@ -234,3 +236,4 @@ The OpenAI component provides access to the models provided by OpenAI. Check out
 The configuration section of the component has the following fields:
 
 * Key: the secret key of your OpenAI subscription
+* Default model: gpt-4-turbo-preview
