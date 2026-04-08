@@ -43,17 +43,29 @@ PURE_HEADER  = (40, 100, 50)
 EXEC_PIN     = (255, 255, 255)
 WIRE_COLOR   = (200, 200, 200)
 
-# Pin type colors
-PIN_BOOL     = (140, 0, 0)
-PIN_STRING   = (240, 0, 200)
-PIN_INT      = (60, 210, 170)
-PIN_FLOAT    = (120, 250, 80)
-PIN_STRUCT   = (0, 120, 210)
-PIN_OBJECT   = (0, 80, 200)
-PIN_ARRAY    = (200, 120, 50)
-PIN_ENUM     = (0, 160, 120)
-PIN_MAP      = (200, 80, 80)
-PIN_EXEC     = (255, 255, 255)
+# Pin type colors — from UE5.6 source: EdGraphSchema_K2.cpp / GraphEditorSettings.cpp
+# FLinearColor values converted to sRGB 0-255 via: round(linear * 255)
+PIN_EXEC     = (255, 255, 255)       # ExecutionPinTypeColor: white
+PIN_BOOL     = (77, 0, 0)            # BooleanPinTypeColor: (0.3, 0, 0) maroon
+PIN_BYTE     = (0, 41, 33)           # BytePinTypeColor: (0, 0.16, 0.13) dark green
+PIN_INT      = (3, 196, 110)         # IntPinTypeColor: (0.014, 0.77, 0.43) green-blue
+PIN_INT64    = (105, 196, 110)       # Int64PinTypeColor: (0.41, 0.77, 0.43)
+PIN_FLOAT    = (91, 255, 15)         # FloatPinTypeColor: (0.358, 1.0, 0.06) bright green
+PIN_DOUBLE   = (10, 170, 0)          # DoublePinTypeColor: (0.039, 0.667, 0) darker green
+PIN_STRING   = (255, 0, 168)         # StringPinTypeColor: (1.0, 0, 0.66) bright pink
+PIN_TEXT     = (204, 51, 102)        # TextPinTypeColor: (0.8, 0.2, 0.4) salmon
+PIN_NAME     = (155, 57, 255)        # NamePinTypeColor: (0.608, 0.225, 1.0) lilac
+PIN_STRUCT   = (0, 26, 153)          # StructPinTypeColor: (0, 0.1, 0.6) deep blue
+PIN_OBJECT   = (0, 102, 232)         # ObjectPinTypeColor: (0, 0.4, 0.91) sharp blue
+PIN_CLASS    = (26, 0, 128)          # ClassPinTypeColor: (0.1, 0, 0.5) deep purple
+PIN_ENUM     = (0, 41, 33)           # Same as BytePinTypeColor (byte/enum share color)
+PIN_VECTOR   = (255, 151, 4)         # VectorPinTypeColor: (1.0, 0.59, 0.017) yellow
+PIN_ROTATOR  = (90, 116, 255)        # RotatorPinTypeColor: (0.35, 0.45, 1.0) periwinkle
+PIN_TRANSFORM= (255, 44, 0)          # TransformPinTypeColor: (1.0, 0.17, 0) orange
+PIN_WILDCARD = (56, 50, 50)          # WildcardPinTypeColor: (0.22, 0.196, 0.196) dark gray
+PIN_INTERFACE= (224, 255, 102)       # InterfacePinTypeColor: (0.878, 1.0, 0.4) pale green
+PIN_DELEGATE = (255, 10, 10)         # DelegatePinTypeColor: (1.0, 0.04, 0.04) bright red
+PIN_MAP      = (255, 44, 0)          # reuse transform orange for map display
 
 GRID_BG      = (30, 30, 30)
 GRID_LINE    = (38, 38, 38)
@@ -160,7 +172,8 @@ def draw_bp_node(d, x, y, name, node_type, inputs, outputs, compact=False):
     Draw a single blueprint node.
 
     node_type: 'function', 'event', 'pure'
-    inputs/outputs: [(pin_name, pin_color, is_exec), ...]
+    inputs/outputs: [(pin_name, pin_color, pin_shape), ...]
+      pin_shape: True = exec arrow, False = circle, 'array' = diamond, 'map' = diamond
     Returns (width, height) of the node.
     """
     PIN_R = 5 * S
@@ -202,29 +215,43 @@ def draw_bp_node(d, x, y, name, node_type, inputs, outputs, compact=False):
     for li, line in enumerate(name_lines):
         d.text((x + 26*S, y + 6*S + li * 14*S), line, fill=(255, 255, 255), font=f_title)
 
+    def _draw_pin(d, cx, cy, pin_color, pin_shape, r=PIN_R):
+        """Draw a pin at center (cx, cy) with the correct UE5 shape."""
+        hr = int(r * 0.8)  # half-radius for shapes
+        if pin_shape is True:
+            # Exec pin — pentagon/arrow shape (UE5 style)
+            pts = [(cx - hr, cy - hr), (cx + hr//2, cy - hr),
+                   (cx + hr, cy), (cx + hr//2, cy + hr), (cx - hr, cy + hr)]
+            d.polygon(pts, fill=pin_color, outline=(100, 100, 100))
+        elif pin_shape == 'array':
+            # Array pin — diamond shape (rotated square)
+            pts = [(cx, cy - hr), (cx + hr, cy), (cx, cy + hr), (cx - hr, cy)]
+            d.polygon(pts, fill=pin_color, outline=(80, 80, 80))
+        elif pin_shape == 'map':
+            # Map pin — diamond shape like array
+            pts = [(cx, cy - hr), (cx + hr, cy), (cx, cy + hr), (cx - hr, cy)]
+            d.polygon(pts, fill=pin_color, outline=(80, 80, 80))
+        else:
+            # Normal pin — filled circle
+            d.ellipse([cx - hr, cy - hr, cx + hr, cy + hr], fill=pin_color, outline=(80, 80, 80))
+
     # Input pins
     py = y + hdr_h + 6*S
-    for pin_name, pin_color, is_exec in inputs:
-        px = x + 2*S
-        if is_exec:
-            pts = [(px, py + PIN_R - 4*S), (px + 8*S, py + PIN_R), (px, py + PIN_R + 4*S)]
-            d.polygon(pts, fill=pin_color)
-        else:
-            d.ellipse([px, py + PIN_R - 4*S, px + 8*S, py + PIN_R + 4*S], fill=pin_color, outline=(80, 80, 80))
-        d.text((px + 14*S, py), pin_name, fill=TEXT_LABEL, font=f_pin)
+    for pin_name, pin_color, pin_shape in inputs:
+        pcx = x + 5*S
+        pcy = py + PIN_R
+        _draw_pin(d, pcx, pcy, pin_color, pin_shape)
+        d.text((pcx + 8*S, py), pin_name, fill=TEXT_LABEL, font=f_pin)
         py += ROW_H
 
     # Output pins
     py = y + hdr_h + 6*S
-    for pin_name, pin_color, is_exec in outputs:
-        px = x + node_w - 2*S
-        if is_exec:
-            pts = [(px - 8*S, py + PIN_R - 4*S), (px, py + PIN_R), (px - 8*S, py + PIN_R + 4*S)]
-            d.polygon(pts, fill=pin_color)
-        else:
-            d.ellipse([px - 8*S, py + PIN_R - 4*S, px, py + PIN_R + 4*S], fill=pin_color, outline=(80, 80, 80))
+    for pin_name, pin_color, pin_shape in outputs:
+        pcx = x + node_w - 5*S
+        pcy = py + PIN_R
+        _draw_pin(d, pcx, pcy, pin_color, pin_shape)
         tw = d.textlength(pin_name, font=f_pin)
-        d.text((px - 14*S - tw, py), pin_name, fill=TEXT_LABEL, font=f_pin)
+        d.text((pcx - 8*S - tw, py), pin_name, fill=TEXT_LABEL, font=f_pin)
         py += ROW_H
 
     return node_w, node_h
@@ -435,7 +462,7 @@ def gen_all():
         ("Submit Query", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("Query", PIN_STRING, False),
           ("Operation", PIN_ENUM, False), ("Transaction ID", PIN_STRING, False),
-          ("Parameters", PIN_MAP, False), ("Database", PIN_STRING, False)],
+          ("Parameters", PIN_MAP, 'map'), ("Database", PIN_STRING, False)],
          [("", E, True)]),
     ], canvas_w=340)
     img.save(os.path.join(OUT, "neo4j_functions.png"))
@@ -472,7 +499,7 @@ def gen_all():
          [("", E, True), ("Solution", PIN_OBJECT, False)]),
         ("All Solutions Ready", "event",
          [],
-         [("", E, True), ("Solutions", PIN_ARRAY, False)]),
+         [("", E, True), ("Solutions", PIN_STRUCT, 'array')]),
         ("Query Failed", "event",
          [],
          [("", E, True), ("Error Message", PIN_STRING, False)]),
@@ -486,8 +513,8 @@ def gen_all():
          [("", E, True), ("Target", PIN_OBJECT, False)],
          [("", E, True)]),
         ("Predict", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Samples", PIN_ARRAY, False)],
-         [("", E, True), ("Return Value", PIN_ARRAY, False)]),
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Samples", PIN_STRUCT, 'array')],
+         [("", E, True), ("Return Value", PIN_STRUCT, 'array')]),
         ("Load", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("Path", PIN_STRING, False)],
          [("", E, True)]),
@@ -498,7 +525,7 @@ def gen_all():
     # 14. LLM Functions (OpenAI-Compatible)
     img = draw_blueprint_canvas([
         ("Get Chat Completion", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Messages", PIN_ARRAY, False),
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Messages", PIN_STRUCT, 'array'),
           ("Stream", PIN_BOOL, False), ("Model Override", PIN_STRING, False)],
          [("", E, True)]),
     ], canvas_w=340)
@@ -530,7 +557,7 @@ def gen_all():
          [("Return Value", PIN_OBJECT, False)]),
         ("Get Raw Sound", "pure",
          [("Target", PIN_OBJECT, False), ("ID", PIN_STRING, False)],
-         [("Return Value", PIN_ARRAY, False)]),
+         [("Return Value", PIN_STRUCT, 'array')]),
     ])
     img.save(os.path.join(OUT, "tts_functions.png"))
     print("  tts_functions.png")
@@ -568,7 +595,7 @@ def gen_all():
          [("", E, True), ("Target", PIN_OBJECT, False), ("Wav File Path", PIN_STRING, False), ("Config", PIN_STRUCT, False)],
          [("", E, True)]),
         ("Transcribe Audio Data", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("PCM Data", PIN_ARRAY, False), ("Config", PIN_STRUCT, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("PCM Data", PIN_STRUCT, 'array'), ("Config", PIN_STRUCT, False)],
          [("", E, True)]),
         ("Is Model Loaded", "pure",
          [("Target", PIN_OBJECT, False)],
@@ -641,7 +668,7 @@ def gen_all():
          [("Return Value", PIN_STRUCT, False)]),
         ("Get Available Models", "function",
          [("", E, True)],
-         [("", E, True), ("Return Value", PIN_ARRAY, False)]),
+         [("", E, True), ("Return Value", PIN_STRUCT, 'array')]),
     ])
     img.save(os.path.join(OUT, "whisper_library_functions.png"))
     print("  whisper_library_functions.png")
@@ -656,7 +683,7 @@ def gen_all():
          [("", E, True), ("Target", PIN_OBJECT, False), ("Thread ID", PIN_STRING, False)],
          [("", E, True)]),
         ("LangGraph Query", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Messages", PIN_ARRAY, False),
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Messages", PIN_STRUCT, 'array'),
           ("Thread ID", PIN_STRING, False), ("Assistant ID", PIN_STRING, False),
           ("Model", PIN_STRING, False), ("Recursion Limit", PIN_INT, False), ("Stream", PIN_BOOL, False)],
          [("", E, True)]),
@@ -688,10 +715,10 @@ def gen_all():
          [("Name", PIN_STRING, False)],
          [("Return Value", PIN_OBJECT, False)]),
         ("Make Prolog Compound", "pure",
-         [("Name", PIN_STRING, False), ("Arguments", PIN_ARRAY, False)],
+         [("Name", PIN_STRING, False), ("Arguments", PIN_STRUCT, 'array')],
          [("Return Value", PIN_OBJECT, False)]),
         ("Make Prolog List", "pure",
-         [("Elements", PIN_ARRAY, False)],
+         [("Elements", PIN_STRUCT, 'array')],
          [("Return Value", PIN_OBJECT, False)]),
     ])
     img.save(os.path.join(OUT, "prolog_helpers.png"))
@@ -709,7 +736,7 @@ def gen_all():
          [("", E, True)]),
         ("Get Posterior", "pure",
          [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
-         [("Return Value", PIN_MAP, False)]),
+         [("Return Value", PIN_MAP, 'map')]),
         ("Get Entropy", "pure",
          [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
          [("Return Value", PIN_FLOAT, False)]),
@@ -726,13 +753,13 @@ def gen_all():
          [("", E, True)]),
         ("Add Labelized\nVariable", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False),
-          ("Description", PIN_STRING, False), ("Labels", PIN_ARRAY, False)],
+          ("Description", PIN_STRING, False), ("Labels", PIN_STRUCT, 'array')],
          [("", E, True)]),
         ("Add Arc", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("Parent", PIN_STRING, False), ("Child", PIN_STRING, False)],
          [("", E, True)]),
         ("Fill CPT", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_ARRAY, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_STRUCT, 'array')],
          [("", E, True)]),
     ])
     img.save(os.path.join(OUT, "pgm_construction_functions.png"))
@@ -771,11 +798,11 @@ def gen_all():
          [("", E, True), ("Target", PIN_OBJECT, False), ("Filename", PIN_STRING, False)],
          [("", E, True)]),
         ("Set Evidence", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_ARRAY, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_STRUCT, 'array')],
          [("", E, True)]),
         ("Get Markov Blanket\nNodes", "pure",
          [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
-         [("Return Value", PIN_ARRAY, False)]),
+         [("Return Value", PIN_STRUCT, 'array')]),
         ("Write BIF", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("File", PIN_STRING, False)],
          [("", E, True)]),
@@ -786,17 +813,17 @@ def gen_all():
     # ID-specific functions
     img = draw_blueprint_canvas([
         ("Add Evidence", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_ARRAY, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_STRUCT, 'array')],
          [("", E, True)]),
         ("Fill Utility", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_ARRAY, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_STRUCT, 'array')],
          [("", E, True)]),
         ("Get MEU", "pure",
          [("Target", PIN_OBJECT, False)],
-         [("Return Value", PIN_MAP, False)]),
+         [("Return Value", PIN_MAP, 'map')]),
         ("Optimal Decision", "pure",
          [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
-         [("Return Value", PIN_MAP, False)]),
+         [("Return Value", PIN_MAP, 'map')]),
     ])
     img.save(os.path.join(OUT, "id_functions.png"))
     print("  id_functions.png")
@@ -805,14 +832,14 @@ def gen_all():
 
     img = draw_blueprint_canvas([
         ("Set Data", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("New Data", PIN_ARRAY, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("New Data", PIN_STRUCT, 'array')],
          [("", E, True)]),
         ("Evaluate", "function",
          [("", E, True), ("Target", PIN_OBJECT, False), ("Point", PIN_FLOAT, False)],
          [("", E, True), ("Return Value", PIN_FLOAT, False)]),
         ("Get PDF", "pure",
          [("Target", PIN_OBJECT, False), ("Min", PIN_FLOAT, False), ("Max", PIN_FLOAT, False), ("Points", PIN_INT, False)],
-         [("Return Value", PIN_MAP, False)]),
+         [("Return Value", PIN_MAP, 'map')]),
     ])
     img.save(os.path.join(OUT, "kde_functions.png"))
     print("  kde_functions.png")
