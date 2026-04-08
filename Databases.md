@@ -24,7 +24,7 @@ This enum type defines the query modes available when submitting queries to Neo4
 
 * SINGLE_REQUEST: Send and commit a query. The transaction is automatically opened and committed;
 * BEGIN_TRANSACTION: Open a transaction and execute a query in it without committing the transaction;
-* COMMIT_TRANSCATION: Send a query in a specified transaction and commit the transaction;
+* COMMIT_TRANSACTION: Send a query in a specified transaction and commit the transaction;
 * ROLLBACK_TRANSACTION: Send a query in a specified transaction and roll it back;
 * ADD_TO_TRANSACTION: Add a query to an open transaction and do not commit it.
 

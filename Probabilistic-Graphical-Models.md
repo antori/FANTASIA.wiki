@@ -31,8 +31,8 @@ This enum type lists the possible types of node in an Influence Diagram. Values 
 This enum type lists all the possible inference methods that can be used for Bayesian Networks. Values are:
 
 * Lazy Propagation
-* ShaferShenoy
-* VariableElimination
+* Shafer Shenoy Inference
+* Variable Elimination
 
 ### InferenceIDAlgsEnum
 
@@ -46,7 +46,7 @@ This struct hosts information about a variable node in the Bayesian network. Its
 
 * Name: the node name;
 * Variables: a list of strings representing possible variables;
-* Values: a list of floats representing the values associated to the possible variables;
+* Values: a list of doubles representing the values associated to the possible variables;
 * Parents: a list of strings representing the variables that are parents of the node, thus influencing it.
 
 ### BayesianArcStruct
@@ -159,9 +159,9 @@ Input:
 * Parent: the name of the parent node;
 * Child: the name of the child node.
 
-### FillWith
+### FillWith (Bayesian Networks only)
 
-This function fills a probability distribution in a specified node with the same value.
+This function fills a probability distribution in a specified node with the same value. This function is only available on Bayesian Networks, not on Influence Diagrams.
 
 Input:
 

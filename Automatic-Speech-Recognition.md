@@ -25,7 +25,7 @@ Available Whisper model sizes (larger models are more accurate but slower):
 ### EWhisperTask
 
 - **Transcribe** -- Transcribe audio in the source language
-- **Translate** -- Transcribe and translate audio to English
+- **Translate** -- Transcribe and translate audio to English (displayed as "Translate to English" in Blueprints)
 
 ### EWhisperStatus
 
@@ -77,9 +77,9 @@ Metadata about a Whisper model file:
 - `FileName` (FString) -- Model file name
 - `DisplayName` (FString) -- Human-readable name
 - `FilePath` (FString) -- Full path to the model file
-- `Size` (FString) -- File size
+- `Size` (FString) -- Model size category (e.g. "tiny", "base", "small", "medium", "large")
 - `Version` (FString) -- Model version
-- `Quantization` (FString) -- Quantization type
+- `Quantization` (FString) -- Quantization tag if present (e.g. "q5_0", "q8_0"), empty for full-precision models
 - `bEnglishOnly` (bool) -- Whether this is an English-only model
 
 ## WhisperSubsystem
@@ -127,6 +127,11 @@ Transcribes a WAV file. Results are delivered via the **OnTranscriptionComplete*
 #### TranscribeAudioData
 Transcribes raw PCM float data. Results are delivered via the **OnTranscriptionComplete** event.
 - **Input**: PCMData (array of float), Config (FWhisperConfig)
+
+#### TranscribeSync
+Performs a blocking (synchronous) transcription. Returns the result directly rather than via an event. Use with caution as this will block the calling thread.
+- **Input**: PCMData (array of float), Config (FWhisperConfig)
+- **Output**: FWhisperResult
 
 #### LoadWavFile
 Loads a WAV file into a float array for processing.
@@ -226,8 +231,8 @@ Returns the duration of audio currently in the buffer.
 - **Output**: float (seconds)
 
 #### GetCurrentAudioLevel
-Returns the current audio input level.
-- **Output**: float
+Returns the current RMS audio input level, normalized to 0-1 range. Useful for VU meter widgets.
+- **Output**: float (0.0 to 1.0)
 
 #### GetAvailableInputDevices (Static)
 Returns a list of available audio input device names.

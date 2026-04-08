@@ -29,14 +29,14 @@ Configuration for the SVM model:
 
 - `SVMType` (LibSVMTypes) -- SVM formulation to use
 - `KernelType` (LibSVMKernels) -- Kernel function
-- `C` (float) -- Penalty parameter (for C_SVC, EPSILON_SVR, NU_SVR)
-- `gamma` (float) -- Kernel coefficient (for RBF, POLYNOMIAL, SIGMOID)
-- `degree` (int) -- Polynomial degree
-- `coef0` (float) -- Independent term in POLYNOMIAL/SIGMOID kernels
-- `nu` (float) -- Nu parameter (for NU_SVC, ONE_CLASS_SVM, NU_SVR)
-- `svrEpsilon` (float) -- Epsilon in the loss function for SVR
-- `cachesize` (float) -- Cache memory size in MB
-- `epsilon` (float) -- Stopping criterion tolerance
+- `C` (double) -- Penalty parameter (for C_SVC, EPSILON_SVR, NU_SVR)
+- `gamma` (double) -- Kernel coefficient (for RBF, POLYNOMIAL, SIGMOID)
+- `degree` (double) -- Polynomial degree (default: 3)
+- `coef0` (double) -- Independent term in POLYNOMIAL/SIGMOID kernels
+- `nu` (double) -- Nu parameter (for NU_SVC, ONE_CLASS_SVM, NU_SVR)
+- `svrEpsilon` (double) -- Epsilon in the loss function for SVR
+- `cachesize` (double) -- Cache memory size in MB (default: 100)
+- `epsilon` (double) -- Stopping criterion tolerance (default: 0.001)
 - `shrinking` (bool) -- Whether to use the shrinking heuristic
 
 ### FCLFSample
@@ -44,7 +44,7 @@ Configuration for the SVM model:
 A single sample for training or prediction:
 
 - `sampleID` (FString) -- Identifier for the sample
-- `CLFclass` (FString) -- Class label (used for training)
+- `CLFclass` (double) -- Numeric class label (used for training)
 - `features` (array of float) -- Feature vector
 
 ### FCLFResult
@@ -52,7 +52,7 @@ A single sample for training or prediction:
 Prediction result for a single sample:
 
 - `sampleID` (FString) -- Identifier matching the input sample
-- `probabilities` (map of FString to float) -- Per-class probability estimates
+- `probabilities` (array of double) -- Per-class probability estimates
 
 ## Attributes
 
