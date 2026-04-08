@@ -66,6 +66,10 @@ Aggregated query response.
 
 The **USWIPrologHelpers** Blueprint Function Library provides static factory functions for constructing Prolog terms in Blueprints:
 
+<p align="center">
+  <img src="images/prolog_helpers.png"/>
+</p>
+
 ### Make Prolog Atom
 Creates an atom term.
 - **Input**: Value (FString)

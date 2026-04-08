@@ -83,7 +83,7 @@ This struct hosts information about an arc in an Influence Diagram. Its fields a
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/25c1555d-d3d5-4b8e-aa50-9b1e455d1f1e"/>
+  <img src="images/pgm_shared_functions.png"/>
 </p>
 
 ### Init
@@ -114,6 +114,10 @@ Input:
 
 * Variable: the name of the node from which to compute entropy.
 
+<p align="center">
+  <img src="images/pgm_evidence_functions.png"/>
+</p>
+
 ### EraseAllEvidence
 
 This function erases all the applied evidence in the network.
@@ -125,6 +129,10 @@ This function erases evidence applied on a node in the network.
 Input:
 
 * Variable: the name of the node to erase evidence from.
+
+<p align="center">
+  <img src="images/pgm_construction_functions.png"/>
+</p>
 
 ### AddDiscretizedVariable
 
@@ -199,6 +207,10 @@ Output:
 
 ## Events
 
+<p align="center">
+  <img src="images/pgm_events.png"/>
+</p>
+
 ### InferenceReady
 
 This event fires when an asynchronous MakeInference call completes. Bind to this event to be notified when posteriors are available for querying.
@@ -216,6 +228,10 @@ Check out the [video](https://www.youtube.com/watch?v=9yT9V3cxz4M&list=PLghj5cIn
 * InferenceAlgorithm: an InferenceAlgsEnum representing the algorithm used during inference (default: ShaferShenoy).
 
 ### Functions
+
+<p align="center">
+  <img src="images/bn_functions.png"/>
+</p>
 
 #### SetBN
 
@@ -259,6 +275,10 @@ Input:
 Influence Diagrams are an extension of Bayesian Networks for decision making, even in sequential decision problems. They add model-specific functions to handle decision and utility nodes. Check out the [video](https://www.youtube.com/watch?v=bR-XuCOLLbA&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=8&ab_channel=FANTASIA) for an example.
 
 ### Functions
+
+<p align="center">
+  <img src="images/id_functions.png"/>
+</p>
 
 #### AddEvidence
 

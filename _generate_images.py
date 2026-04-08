@@ -547,6 +547,295 @@ def gen_all():
     img.save(os.path.join(OUT, "tts_events.png"))
     print("  tts_events.png")
 
+    # ─── WHISPER: Subsystem config, functions, events; Capture functions/events; Library functions
+
+    # WhisperSubsystem config
+    img = draw_config_panel("Whisper Subsystem", [
+        ("GPU", [
+            ("Use GPU", "true", "bool"),
+            ("GPU Device Index", "0", "int"),
+        ]),
+    ])
+    img.save(os.path.join(OUT, "whisper_subsystem_config.png"))
+    print("  whisper_subsystem_config.png")
+
+    # WhisperSubsystem functions
+    img = draw_blueprint_canvas([
+        ("Load Model By Size", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Size", PIN_ENUM, False)],
+         [("", E, True)]),
+        ("Transcribe Audio File", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Wav File Path", PIN_STRING, False), ("Config", PIN_STRUCT, False)],
+         [("", E, True)]),
+        ("Transcribe Audio Data", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("PCM Data", PIN_ARRAY, False), ("Config", PIN_STRUCT, False)],
+         [("", E, True)]),
+        ("Is Model Loaded", "pure",
+         [("Target", PIN_OBJECT, False)],
+         [("Return Value", PIN_BOOL, False)]),
+    ])
+    img.save(os.path.join(OUT, "whisper_subsystem_functions.png"))
+    print("  whisper_subsystem_functions.png")
+
+    # WhisperSubsystem events
+    img = draw_blueprint_canvas([
+        ("On Model Loaded", "event",
+         [],
+         [("", E, True), ("Success", PIN_BOOL, False)]),
+        ("On Transcription\nComplete", "event",
+         [],
+         [("", E, True), ("Result", PIN_STRUCT, False)]),
+        ("On Segment Ready", "event",
+         [],
+         [("", E, True), ("Segment", PIN_STRUCT, False)]),
+        ("On Status Changed", "event",
+         [],
+         [("", E, True), ("New Status", PIN_ENUM, False)]),
+    ])
+    img.save(os.path.join(OUT, "whisper_subsystem_events.png"))
+    print("  whisper_subsystem_events.png")
+
+    # WhisperCaptureComponent functions
+    img = draw_blueprint_canvas([
+        ("Start Capture", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True), ("Return Value", PIN_BOOL, False)]),
+        ("Stop Capture", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True)]),
+        ("Transcribe Buffer", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True)]),
+        ("Calibrate Noise Floor", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Duration Seconds", PIN_FLOAT, False), ("Multiplier", PIN_FLOAT, False)],
+         [("", E, True)]),
+    ])
+    img.save(os.path.join(OUT, "whisper_capture_functions.png"))
+    print("  whisper_capture_functions.png")
+
+    # WhisperCaptureComponent events
+    img = draw_blueprint_canvas([
+        ("On Capture\nTranscription Complete", "event",
+         [],
+         [("", E, True), ("Result", PIN_STRUCT, False)]),
+        ("On Streaming Segment", "event",
+         [],
+         [("", E, True), ("Segment", PIN_STRUCT, False)]),
+        ("On Noise Calibration\nComplete", "event",
+         [],
+         [("", E, True), ("Noise Level", PIN_FLOAT, False), ("New Threshold", PIN_FLOAT, False)]),
+    ])
+    img.save(os.path.join(OUT, "whisper_capture_events.png"))
+    print("  whisper_capture_events.png")
+
+    # WhisperBlueprintLibrary functions
+    img = draw_blueprint_canvas([
+        ("Get Full Text", "pure",
+         [("Result", PIN_STRUCT, False)],
+         [("Return Value", PIN_STRING, False)]),
+        ("Format As SRT", "function",
+         [("", E, True), ("Result", PIN_STRUCT, False)],
+         [("", E, True), ("Return Value", PIN_STRING, False)]),
+        ("Make Default Config", "pure",
+         [],
+         [("Return Value", PIN_STRUCT, False)]),
+        ("Get Available Models", "function",
+         [("", E, True)],
+         [("", E, True), ("Return Value", PIN_ARRAY, False)]),
+    ])
+    img.save(os.path.join(OUT, "whisper_library_functions.png"))
+    print("  whisper_library_functions.png")
+
+    # ─── LANGGRAPH: functions + events
+
+    img = draw_blueprint_canvas([
+        ("Create LangGraph\nThread", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Thread ID", PIN_STRING, False)],
+         [("", E, True)]),
+        ("Delete LangGraph\nThread", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Thread ID", PIN_STRING, False)],
+         [("", E, True)]),
+        ("LangGraph Query", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Messages", PIN_ARRAY, False),
+          ("Thread ID", PIN_STRING, False), ("Assistant ID", PIN_STRING, False),
+          ("Model", PIN_STRING, False), ("Recursion Limit", PIN_INT, False), ("Stream", PIN_BOOL, False)],
+         [("", E, True)]),
+    ])
+    img.save(os.path.join(OUT, "langgraph_functions.png"))
+    print("  langgraph_functions.png")
+
+    img = draw_blueprint_canvas([
+        ("Incoming LangGraph\nResponse", "event",
+         [],
+         [("", E, True), ("LangGraph Response", PIN_STRING, False), ("Role", PIN_ENUM, False)]),
+        ("Incoming LangGraph\nStream Response", "event",
+         [],
+         [("", E, True), ("LangGraph Response", PIN_STRING, False), ("Role", PIN_ENUM, False), ("End Stream", PIN_BOOL, False)]),
+        ("LangGraph Thread\nCreate Response", "event",
+         [],
+         [("", E, True), ("Thread ID", PIN_STRING, False)]),
+    ])
+    img.save(os.path.join(OUT, "langgraph_events.png"))
+    print("  langgraph_events.png")
+
+    # ─── PROLOG HELPERS: function library
+
+    img = draw_blueprint_canvas([
+        ("Make Prolog Atom", "pure",
+         [("Value", PIN_STRING, False)],
+         [("Return Value", PIN_OBJECT, False)]),
+        ("Make Prolog Variable", "pure",
+         [("Name", PIN_STRING, False)],
+         [("Return Value", PIN_OBJECT, False)]),
+        ("Make Prolog Compound", "pure",
+         [("Name", PIN_STRING, False), ("Arguments", PIN_ARRAY, False)],
+         [("Return Value", PIN_OBJECT, False)]),
+        ("Make Prolog List", "pure",
+         [("Elements", PIN_ARRAY, False)],
+         [("Return Value", PIN_OBJECT, False)]),
+    ])
+    img.save(os.path.join(OUT, "prolog_helpers.png"))
+    print("  prolog_helpers.png")
+
+    # ─── PGM: shared functions, BN-specific, ID-specific, events
+
+    # Shared PGM functions
+    img = draw_blueprint_canvas([
+        ("Init", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True)]),
+        ("Make Inference", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True)]),
+        ("Get Posterior", "pure",
+         [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("Return Value", PIN_MAP, False)]),
+        ("Get Entropy", "pure",
+         [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("Return Value", PIN_FLOAT, False)]),
+    ])
+    img.save(os.path.join(OUT, "pgm_shared_functions.png"))
+    print("  pgm_shared_functions.png")
+
+    # PGM construction functions
+    img = draw_blueprint_canvas([
+        ("Add Discretized\nVariable", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False),
+          ("Description", PIN_STRING, False), ("Min Tick", PIN_FLOAT, False),
+          ("Max Tick", PIN_FLOAT, False), ("N Points", PIN_FLOAT, False), ("Node Type", PIN_ENUM, False)],
+         [("", E, True)]),
+        ("Add Labelized\nVariable", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False),
+          ("Description", PIN_STRING, False), ("Labels", PIN_ARRAY, False)],
+         [("", E, True)]),
+        ("Add Arc", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Parent", PIN_STRING, False), ("Child", PIN_STRING, False)],
+         [("", E, True)]),
+        ("Fill CPT", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_ARRAY, False)],
+         [("", E, True)]),
+    ])
+    img.save(os.path.join(OUT, "pgm_construction_functions.png"))
+    print("  pgm_construction_functions.png")
+
+    # PGM evidence functions
+    img = draw_blueprint_canvas([
+        ("Erase All Evidence", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
+         [("", E, True)]),
+        ("Erase Evidence", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("", E, True)]),
+        ("Fill With", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Value", PIN_FLOAT, False)],
+         [("", E, True)]),
+        ("Erase", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("", E, True)]),
+    ])
+    img.save(os.path.join(OUT, "pgm_evidence_functions.png"))
+    print("  pgm_evidence_functions.png")
+
+    # PGM InferenceReady event
+    img = draw_blueprint_canvas([
+        ("Inference Ready", "event",
+         [],
+         [("", E, True)]),
+    ], canvas_w=250)
+    img.save(os.path.join(OUT, "pgm_events.png"))
+    print("  pgm_events.png")
+
+    # BN-specific functions
+    img = draw_blueprint_canvas([
+        ("Set BN", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Filename", PIN_STRING, False)],
+         [("", E, True)]),
+        ("Set Evidence", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_ARRAY, False)],
+         [("", E, True)]),
+        ("Get Markov Blanket\nNodes", "pure",
+         [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("Return Value", PIN_ARRAY, False)]),
+        ("Write BIF", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("File", PIN_STRING, False)],
+         [("", E, True)]),
+    ])
+    img.save(os.path.join(OUT, "bn_functions.png"))
+    print("  bn_functions.png")
+
+    # ID-specific functions
+    img = draw_blueprint_canvas([
+        ("Add Evidence", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Data", PIN_ARRAY, False)],
+         [("", E, True)]),
+        ("Fill Utility", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False), ("Values", PIN_ARRAY, False)],
+         [("", E, True)]),
+        ("Get MEU", "pure",
+         [("Target", PIN_OBJECT, False)],
+         [("Return Value", PIN_MAP, False)]),
+        ("Optimal Decision", "pure",
+         [("Target", PIN_OBJECT, False), ("Variable", PIN_STRING, False)],
+         [("Return Value", PIN_MAP, False)]),
+    ])
+    img.save(os.path.join(OUT, "id_functions.png"))
+    print("  id_functions.png")
+
+    # ─── KDE: functions
+
+    img = draw_blueprint_canvas([
+        ("Set Data", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("New Data", PIN_ARRAY, False)],
+         [("", E, True)]),
+        ("Evaluate", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Point", PIN_FLOAT, False)],
+         [("", E, True), ("Return Value", PIN_FLOAT, False)]),
+        ("Get PDF", "pure",
+         [("Target", PIN_OBJECT, False), ("Min", PIN_FLOAT, False), ("Max", PIN_FLOAT, False), ("Points", PIN_INT, False)],
+         [("Return Value", PIN_MAP, False)]),
+    ])
+    img.save(os.path.join(OUT, "kde_functions.png"))
+    print("  kde_functions.png")
+
+    # ─── AUDIO2FACE: config + function
+
+    img = draw_config_panel("NVidia Audio2Face", [
+        ("Configuration", [
+            ("Player A2F Name", "", "text"),
+            ("URL", "localhost:50051", "text"),
+        ]),
+    ])
+    img.save(os.path.join(OUT, "audio2face_config.png"))
+    print("  audio2face_config.png")
+
+    img = draw_blueprint_canvas([
+        ("Send Audio", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Soundwave", PIN_OBJECT, False)],
+         [("", E, True)]),
+    ], canvas_w=300)
+    img.save(os.path.join(OUT, "audio2face_functions.png"))
+    print("  audio2face_functions.png")
+
     print(f"\nDone! Generated {len(os.listdir(OUT))} images in {OUT}")
 
 

@@ -7,7 +7,7 @@ The NVidia Audio2Face component allows to connect to a locally running instance 
 ## Configuration
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/bd458999-0476-4a8b-8e40-7c467f2e8bf6"/>
+  <img src="images/audio2face_config.png"/>
 </p>
 
 The configuration section of the component has the following fields:
@@ -16,6 +16,10 @@ Player A2FName: the name of the Audio2Face player found in the USD scene control
 URL: the server URL where Audio2Face is listening (e.g. localhost:50051)
 
 ## Functions
+
+<p align="center">
+  <img src="images/audio2face_functions.png"/>
+</p>
 
 ### SendAudio
 

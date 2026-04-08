@@ -141,6 +141,10 @@ The **LangGraphComponent** provides integration with [LangGraph](https://github.
 
 ## Functions
 
+<p align="center">
+  <img src="images/langgraph_functions.png"/>
+</p>
+
 ### Create LangGraph thread
 Creates a new conversation thread on the LangGraph server.
 
@@ -168,6 +172,10 @@ Input:
 * stream: a boolean indicating whether to use streaming mode (default: false).
 
 ## Events
+
+<p align="center">
+  <img src="images/langgraph_events.png"/>
+</p>
 
 ### IncomingLangGraphResponse
 

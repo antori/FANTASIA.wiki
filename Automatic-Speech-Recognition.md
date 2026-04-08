@@ -86,12 +86,20 @@ Metadata about a Whisper model file:
 
 The **UWhisperSubsystem** is a Game Instance Subsystem that manages the Whisper model lifecycle. There is one subsystem per game instance -- it handles loading/unloading models and can transcribe audio files or raw PCM data directly.
 
+<p align="center">
+  <img src="images/whisper_subsystem_config.png"/>
+</p>
+
 ### Configuration
 
 - `bUseGPU` (bool) -- Enable GPU acceleration via CUDA (default: true)
 - `GPUDeviceIndex` (int32) -- GPU device to use (default: 0)
 
 ### Functions
+
+<p align="center">
+  <img src="images/whisper_subsystem_functions.png"/>
+</p>
 
 #### LoadModel
 Loads a Whisper model from an explicit file path.
@@ -159,6 +167,10 @@ Returns the default directory where model files are stored.
 
 ### Events
 
+<p align="center">
+  <img src="images/whisper_subsystem_events.png"/>
+</p>
+
 #### OnModelLoaded
 Fires when a model load operation completes.
 - **Data**: bSuccess (bool)
@@ -196,6 +208,10 @@ The **UWhisperCaptureComponent** is an Actor Component (`BlueprintSpawnableCompo
 - `AudioDeviceIndex` (int32) -- Audio input device index; -1 = system default
 
 ### Functions
+
+<p align="center">
+  <img src="images/whisper_capture_functions.png"/>
+</p>
 
 #### StartCapture
 Starts capturing audio from the microphone.
@@ -242,6 +258,10 @@ Returns a list of available audio input device names.
 
 ### Events
 
+<p align="center">
+  <img src="images/whisper_capture_events.png"/>
+</p>
+
 #### OnCaptureTranscriptionComplete
 Fires when transcription of captured audio completes.
 - **Data**: Result (FWhisperResult)
@@ -257,6 +277,10 @@ Fires when noise floor calibration finishes.
 ## WhisperBlueprintLibrary
 
 Static helper functions available from any Blueprint (no component needed).
+
+<p align="center">
+  <img src="images/whisper_library_functions.png"/>
+</p>
 
 ### GetFullText
 Extracts the complete transcribed text from a result.
