@@ -349,10 +349,6 @@ This component provides access to the Automatic Speech Recognition service from 
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/32528598-bdf1-465e-bc39-3d33b33b5676"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Key: specify here secret key you obtained from the Azure Speech Service. Please refer to Microsoft's [documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/index-speech-to-text) to set up your service;
@@ -372,10 +368,6 @@ This enum type defines the ASR modes available with the Azure component. Values 
 
 ## Functions
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f6550de7-4110-4578-8201-507e95844b3c"/>
-</p>
-
 ### ASR Start
 
 This function starts streaming audio from the main microphone to the ASR service.
@@ -394,10 +386,6 @@ Input:
 * Target: the ASR component to send audio through
 
 ## Events
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/65656681-818f-43c4-b245-48fab098dff9"/>
-</p>
 
 ### Incoming Final Message
 

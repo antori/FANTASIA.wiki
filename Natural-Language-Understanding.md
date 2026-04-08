@@ -37,10 +37,6 @@ This component allows to call the Azure Conversational Language Understanding (C
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/d398c3f3-c275-422b-a6bb-629414f0a2c2"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Speech key: the secret key to access the Azure ASR service;
@@ -53,19 +49,11 @@ The configuration section of the component has the following fields:
 
 # Functions
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/a4bebc2a-8e1f-4c29-b1b6-14575944c6df"/>
-</p>
-
 ## NLUStart
 
 This function will start streaming audio from the main microphone to the NLU service for transription and intent/entity recognition.
 
 # Events
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/c3455f2e-ce61-439a-9f5b-4ddaf9722142"/>
-</p>
 
 ## IncomingMessage
 

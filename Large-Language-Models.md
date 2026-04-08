@@ -214,10 +214,6 @@ The Ollama component allows to connect to an Ollama instance, allowing you to ho
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/27c42e52-f432-4fc8-8495-be4e2551124c"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Endpoint: the address of the server running Ollama (e.g. "localhost")
@@ -232,10 +228,6 @@ The Groq component provides access to the accelerated inference service provided
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/5eb9c22c-7e0d-41a8-a14a-68b82b7abe28"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Key: the secret key of your Groq subscription
@@ -248,10 +240,6 @@ The configuration section of the component has the following fields:
 The OpenAI component provides access to the models provided by OpenAI. Check out the [video](https://www.youtube.com/watch?v=MMluEH7ciyo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=7&ab_channel=FANTASIA) for an example.
 
 ## Configuration
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/5eb9c22c-7e0d-41a8-a14a-68b82b7abe28"/>
-</p>
 
 The configuration section of the component has the following fields:
 

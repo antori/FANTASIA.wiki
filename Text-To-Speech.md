@@ -150,10 +150,6 @@ The AzureTTS component allows to call Microsoft Azure's service for Speech Synth
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/3c20507b-fede-425c-986a-0fa0586d9d0d"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Language: the language code in which to synthsize audio (e.g. en-US, it-IT, etc...);
@@ -170,10 +166,6 @@ The AWSPolly component allows to call Amazon Polly service for Speech Synthesis.
 
 ## Configuration
 
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/f994b116-8803-43e4-96d3-d28d5bc0344a"/>
-</p>
-
 The configuration section of the component has the following fields:
 
 * Voice: the identifier of the voice to use during synthesis;
@@ -182,10 +174,6 @@ The configuration section of the component has the following fields:
 * Secret access key: the secret access key provided by Amazon to access the service.
 
 ## Functions
-
-<p align="center">
-  <img src="https://github.com/user-attachments/assets/9d5b78bb-0461-4adc-be0e-57212e583a64"/>
-</p>
 
 ### TTSStart
 
