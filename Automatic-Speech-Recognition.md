@@ -179,7 +179,9 @@ Fires when the subsystem status changes.
 
 The **UWhisperCaptureComponent** is an Actor Component (`BlueprintSpawnableComponent`) that captures audio from the microphone and transcribes it using the Whisper model loaded in the subsystem. It supports both one-shot and streaming transcription modes with optional Voice Activity Detection (VAD).
 
-<!-- TODO: Add screenshot of component configuration -->
+<p align="center">
+  <img src="images/whisper_capture_config.png"/>
+</p>
 
 ### Configuration
 

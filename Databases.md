@@ -5,7 +5,7 @@ This component provides access to a remote instance of the Neo4j graph database 
 ## Configuration
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/24580012-0479-4987-a01a-9f6f704ad65a"/>
+  <img src="images/neo4j_config.png"/>
 </p>
 
 The configuration section of the component has the following fields:
@@ -72,7 +72,7 @@ This object represents a results cell containing a Neo4j value. It contains the 
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/224281d4-c213-42a4-a594-b849d238f5e7"/>
+  <img src="images/neo4j_functions.png"/>
 </p>
 
 ### Submit query
@@ -91,7 +91,7 @@ Input:
 ## Events
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9628e712-1c70-42c9-af9e-30162402db18"/>
+  <img src="images/neo4j_events.png"/>
 </p>
 
 ### Incoming Response

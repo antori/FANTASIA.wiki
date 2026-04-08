@@ -98,7 +98,15 @@ Creates a list from an array of terms.
 
 ## Component Functions
 
+<p align="center">
+  <img src="images/prolog_component_config.png"/>
+</p>
+
 The **USWIPrologComponent** is an Actor Component (`BlueprintSpawnableComponent`) that provides the full Prolog API.
+
+<p align="center">
+  <img src="images/prolog_functions.png"/>
+</p>
 
 ### Submit query
 Submits a structured term-based query.
@@ -132,6 +140,10 @@ Consults Prolog code provided as a string.
 - **Input**: PrologCode (FString) -- Prolog source code to load
 
 ## Events
+
+<p align="center">
+  <img src="images/prolog_events.png"/>
+</p>
 
 ### SolutionAvailable
 Fires when a single solution is ready (after **Submit query**, **Submit query string**, or **Next solution**).

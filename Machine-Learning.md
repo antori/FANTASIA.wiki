@@ -54,12 +54,20 @@ Prediction result for a single sample:
 - `sampleID` (FString) -- Identifier matching the input sample
 - `probabilities` (array of double) -- Per-class probability estimates
 
+<p align="center">
+  <img src="images/libsvm_config.png"/>
+</p>
+
 ## Attributes
 
 - `trainingSet` (array of FCLFSample) -- The training data
 - `SVMParameters` (FSVMParameters) -- Model configuration
 
 ## Functions
+
+<p align="center">
+  <img src="images/libsvm_functions.png"/>
+</p>
 
 ### Train
 Trains the SVM model on the current `trainingSet` using the configured `SVMParameters`.

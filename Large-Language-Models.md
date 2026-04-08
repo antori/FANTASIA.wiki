@@ -55,7 +55,9 @@ Data:
 
 The **OpenAICompatibleComponent** is a single, unified LLM component that can connect to any service exposing an OpenAI-compatible chat completions API. It replaces the separate Ollama, Groq, and OpenAI components with a single flexible component that supports built-in presets and fully custom configurations.
 
-<!-- TODO: Add screenshot of component configuration -->
+<p align="center">
+  <img src="images/openai_compatible_config.png"/>
+</p>
 
 ## Data types
 
@@ -86,6 +88,10 @@ The component exposes a single `Config` property of type FOpenAICompatibleConfig
 
 ## Functions
 
+<p align="center">
+  <img src="images/llm_functions.png"/>
+</p>
+
 ### Get Chat Completion
 Queries the LLM with the provided chat history.
 
@@ -114,13 +120,19 @@ These static Blueprint Pure functions return pre-configured FOpenAICompatibleCon
 
 ## Events
 
+<p align="center">
+  <img src="images/llm_events.png"/>
+</p>
+
 The component fires the shared **Incoming GPTResponse**, **Incoming GPTStreamResponse**, and **Incoming Sentence Response** events described in the Shared content section above.
 
 # LangGraph
 
 The **LangGraphComponent** provides integration with [LangGraph](https://github.com/langchain-ai/langgraph) for multi-turn agent conversations. It connects to a LangGraph server to create conversation threads and send queries to LangGraph assistants, with support for both standard and streaming responses.
 
-<!-- TODO: Add screenshot of component configuration -->
+<p align="center">
+  <img src="images/langgraph_config.png"/>
+</p>
 
 ## Configuration
 

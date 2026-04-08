@@ -13,6 +13,10 @@ This structure holds timing information for synthesized speech segments, like wo
 
 ## Functions
 
+<p align="center">
+  <img src="images/tts_functions.png"/>
+</p>
+
 ### TTS Start (TTSSynthesize)
 
 This function starts the synthesis process with the TTS service of choice. The C++ function name is `TTSSynthesize`; its Blueprint Display Name is "TTS Start".
@@ -43,6 +47,10 @@ Input:
 
 ## Events
 
+<p align="center">
+  <img src="images/tts_events.png"/>
+</p>
+
 ### SynthesisReady
 
 This event fires as soon as the complete synthesized audio is received from the chosen service.
@@ -65,7 +73,9 @@ The **RESTTTSComponent** is a generic, configurable REST-based TTS component tha
 
 It includes built-in support for Audio2Face streaming integration, automatic WAV header detection, and 16 kHz resampling.
 
-<!-- TODO: Add screenshot of component configuration -->
+<p align="center">
+  <img src="images/rest_tts_config.png"/>
+</p>
 
 ## Configuration
 
@@ -103,7 +113,9 @@ RESTTTSComponent is designed to be subclassed. Override these protected virtual 
 
 The ElevenLabs component provides access to the TTS service provided by [ElevenLabs](https://elevenlabs.io/). It inherits from **RESTTTSComponent** and automatically handles endpoint URL construction, authentication, and response parsing.
 
-<!-- TODO: Add screenshot of component configuration -->
+<p align="center">
+  <img src="images/elevenlabs_config.png"/>
+</p>
 
 ## Configuration
 
