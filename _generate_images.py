@@ -208,10 +208,35 @@ def draw_bp_node(d, x, y, name, node_type, inputs, outputs, compact=False):
     d.rounded_rectangle([x, y, x + node_w, y + hdr_h], radius=6*S, fill=hdr_color)
     d.rectangle([x, y + hdr_h - 8*S, x + node_w, y + hdr_h], fill=hdr_color)
 
-    # Icon
-    icon = "f" if node_type == "function" else ("E" if node_type == "event" else "=")
+    # Icon — drawn as small shapes instead of text
+    ix = x + 10*S
+    iy = y + 8*S
+    isz = 5*S  # icon half-size
     icon_col = (255, 255, 255) if node_type != "pure" else (200, 255, 200)
-    d.text((x + 10*S, y + 6*S), icon, fill=icon_col, font=font_bold(13))
+    if node_type == "function":
+        # Small grid icon (3x3 dots) resembling UE5 function icon
+        for gr in range(3):
+            for gc in range(3):
+                dx = ix + gc * isz // 2
+                dy = iy + gr * isz // 2
+                r = max(1, S)
+                d.ellipse([dx - r, dy - r, dx + r, dy + r], fill=icon_col)
+    elif node_type == "event":
+        # Lightning bolt shape
+        pts = [
+            (ix + isz//2, iy - isz),
+            (ix - isz//3, iy + 1*S),
+            (ix + isz//4, iy + 1*S),
+            (ix - isz//2, iy + isz),
+            (ix + isz//3, iy - 1*S),
+            (ix - isz//4, iy - 1*S),
+        ]
+        d.polygon(pts, fill=icon_col)
+    else:
+        # Pure node — two horizontal lines
+        lw = max(1, S)
+        d.line([(ix - isz//2, iy - 2*S), (ix + isz//2, iy - 2*S)], fill=icon_col, width=lw)
+        d.line([(ix - isz//2, iy + 2*S), (ix + isz//2, iy + 2*S)], fill=icon_col, width=lw)
     for li, line in enumerate(name_lines):
         d.text((x + 26*S, y + 6*S + li * 14*S), line, fill=(255, 255, 255), font=f_title)
 
