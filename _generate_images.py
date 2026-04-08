@@ -224,9 +224,8 @@ def draw_bp_node(d, x, y, name, node_type, inputs, outputs, compact=False):
                    (cx + hr, cy), (cx + hr//2, cy + hr), (cx - hr, cy + hr)]
             d.polygon(pts, fill=pin_color, outline=(100, 100, 100))
         elif pin_shape == 'array':
-            # Array pin — diamond shape (rotated square)
-            pts = [(cx, cy - hr), (cx + hr, cy), (cx, cy + hr), (cx - hr, cy)]
-            d.polygon(pts, fill=pin_color, outline=(80, 80, 80))
+            # Array pin — filled square
+            d.rectangle([cx - hr, cy - hr, cx + hr, cy + hr], fill=pin_color, outline=(80, 80, 80))
         elif pin_shape == 'map':
             # Map pin — diamond shape like array
             pts = [(cx, cy - hr), (cx + hr, cy), (cx, cy + hr), (cx - hr, cy)]
