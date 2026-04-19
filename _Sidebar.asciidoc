@@ -8,14 +8,21 @@
 .Automatic Speech Recognition
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition[Azure]
+. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#whisper-local-asr[Whisper (Local)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#azure-deprecated[Azure (Deprecated)]
 ====
 
 .Natural Language Understanding
 [%collapsible]
 ====
 . link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#shared-content[Shared content] +
-. link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#azure[Azure]
+. link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#azure-deprecated[Azure (Deprecated)]
+====
+
+.Logic Programming
+[%collapsible]
+====
+. link:https://github.com/antori82/FANTASIA/wiki/Logic-Programming#swi-prolog[SWI-Prolog]
 ====
 
 .Databases
@@ -32,34 +39,41 @@
 . link:https://github.com/antori82/FANTASIA/wiki/Probabilistic-Graphical-Models#influence-diagrams[Influence Diagrams]
 ====
 
+.Machine Learning
+[%collapsible]
+====
+. link:https://github.com/antori82/FANTASIA/wiki/Machine-Learning#support-vector-machines-libsvm[Support Vector Machines]
+====
+
 .Large Language Models
 [%collapsible]
 ====
 . link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#shared-content[Shared content] +
-. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#ollama[Ollama] +
-. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#groq[Groq] +
-. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#openai[OpenAI]
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#openai-compatible-unified[OpenAI-Compatible (Unified)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#langgraph[LangGraph] +
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#ollama-deprecated[Ollama (Deprecated)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#groq-deprecated[Groq (Deprecated)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Large-Language-Models#openai-deprecated[OpenAI (Deprecated)]
 ====
 
 .Text To Speech
 [%collapsible]
 ====
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#shared-content[Shared content] +
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure[Azure] +
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#amazon[Amazon] +
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs]
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#rest-tts-generic[REST TTS (Generic)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs] +
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure-deprecated[Azure (Deprecated)] +
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#amazon-deprecated[Amazon (Deprecated)]
 ====
 
 .Animation
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Animation#nvidia-audio2face[NVidia Audio2Face]
+. link:https://github.com/antori82/FANTASIA/wiki/Animation[Animation]
 ====
 
 .Utilities
 [%collapsible]
 ====
-. https://github.com/antori82/FANTASIA/wiki/Utilities#kernel-density-estimation[Kernel Density Estimation] +
+. link:https://github.com/antori82/FANTASIA/wiki/Utilities#kernel-density-estimation[Kernel Density Estimation]
 ====
-
-

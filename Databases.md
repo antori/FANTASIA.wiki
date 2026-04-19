@@ -1,20 +1,20 @@
 # Neo4j
 
-This component provides access to a remote instance of the Neo4j database using the HTTP port. Support to the Bolt protocol is planned but currently not available. Check out the [video](https://www.youtube.com/watch?v=3WzHU4pFIPo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=3&ab_channel=FANTASIA) for an example.
+This component provides access to a remote instance of the Neo4j graph database using the native Bolt binary protocol over TCP or WebSocket. This provides efficient, direct communication with Neo4j without the overhead of HTTP. Check out the [video](https://www.youtube.com/watch?v=3WzHU4pFIPo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=3&ab_channel=FANTASIA) for an example.
 
 ## Configuration
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/24580012-0479-4987-a01a-9f6f704ad65a"/>
+  <img src="images/neo4j_config.png"/>
 </p>
 
 The configuration section of the component has the following fields:
 
-* Endpoint: address the Neo4j instance is running on, including protocol (e.g. "http://localhost")
-* Port: the Neo4j HTTP port (Default: 7474)
+* Endpoint: the hostname or address of the Neo4j instance (e.g. "localhost")
+* Port: the Neo4j Bolt port (Default: 7687)
 * User: the Neo4j instance username
 * Password: the Neo4j instance password
-* Use V4: activate this to use Neo4j 4.x (support to Neo4j 4 will be discontinued with the FANTASIA release for Unreal Engine 5.5)
+* UseSSL: when enabled, uses TCP+TLS (OpenSSL) instead of WebSocket transport for the Bolt connection (Default: false)
 
 ## Data types
 
@@ -24,7 +24,7 @@ This enum type defines the query modes available when submitting queries to Neo4
 
 * SINGLE_REQUEST: Send and commit a query. The transaction is automatically opened and committed;
 * BEGIN_TRANSACTION: Open a transaction and execute a query in it without committing the transaction;
-* COMMIT_TRANSCATION: Send a query in a specified transaction and commit the transaction;
+* COMMIT_TRANSACTION: Send a query in a specified transaction and commit the transaction;
 * ROLLBACK_TRANSACTION: Send a query in a specified transaction and roll it back;
 * ADD_TO_TRANSACTION: Add a query to an open transaction and do not commit it.
 
@@ -72,7 +72,7 @@ This object represents a results cell containing a Neo4j value. It contains the 
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/224281d4-c213-42a4-a594-b849d238f5e7"/>
+  <img src="images/neo4j_functions.png"/>
 </p>
 
 ### Submit query
@@ -91,7 +91,7 @@ Input:
 ## Events
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/9628e712-1c70-42c9-af9e-30162402db18"/>
+  <img src="images/neo4j_events.png"/>
 </p>
 
 ### Incoming Response

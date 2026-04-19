@@ -5,7 +5,7 @@ A Kernel Density Estimator (KDE) is an object designed to allow evaluating Proba
 ## Functions
 
 <p align="center">
-  <img src="https://github.com/user-attachments/assets/d7d08890-5d72-437a-b6a9-d3cbda365cfe"/>
+  <img src="images/kde_functions.png"/>
 </p>
 
 ### SetData
