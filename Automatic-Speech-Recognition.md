@@ -229,6 +229,14 @@ Manually triggers transcription of the current audio buffer without stopping cap
 #### ClearBuffer
 Clears the audio buffer without transcribing.
 
+#### SetMuted
+Mutes or unmutes the capture. While muted, incoming audio samples are discarded, the buffer is cleared, and VAD state is reset; the microphone stays open so capture resumes instantly when unmuted. Designed for TTS barge-in prevention -- mute when your agent starts speaking, unmute when it finishes, to keep the agent's own voice from being transcribed.
+- **Input**: bMute (bool)
+
+#### IsMuted
+Returns whether capture is currently muted.
+- **Output**: bool
+
 #### CalibrateNoiseFloor
 Samples ambient noise to automatically set the VAD energy threshold.
 - **Input**: DurationSeconds (float, default: 1.0), Multiplier (float, default: 2.0)
