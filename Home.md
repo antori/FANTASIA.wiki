@@ -64,3 +64,5 @@ The standalone `Audio2Face` component that used to live in FANTASIA was removed 
 
 * Distributing a build from a machine where you set up CUDA and/or ACE produces binaries that bake those choices in. Users of your build don't need the toolchain, but switching the configuration requires recompiling the plugin again on a project that matches the new setup.
 * If at any point you change either of the above setups, do a clean rebuild of the plugin (delete `Plugins/FANTASIA/Binaries/` and `Plugins/FANTASIA/Intermediate/`) so that Unreal regenerates the module with the new defines.
+
+> **Looking ahead**: this recompile-against-your-project workflow is a transitional step. A future release will split FANTASIA into a lean **FANTASIA Core** plugin plus separate add-ons (e.g. a Whisper-CUDA add-on, an ACE/Audio2Face add-on, and so on). At that point, opting into GPU acceleration or Audio2Face will become a matter of installing the corresponding add-on plugin — no source rebuild required.
