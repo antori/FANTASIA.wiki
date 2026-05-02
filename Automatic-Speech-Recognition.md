@@ -136,10 +136,10 @@ Transcribes a WAV file. Results are delivered via the **OnTranscriptionComplete*
 Transcribes raw PCM float data. Results are delivered via the **OnTranscriptionComplete** event.
 - **Input**: PCMData (array of float), Config (FWhisperConfig)
 
-#### TranscribeSync
-Performs a blocking (synchronous) transcription. Returns the result directly rather than via an event. Use with caution as this will block the calling thread.
-- **Input**: PCMData (array of float), Config (FWhisperConfig)
-- **Output**: FWhisperResult
+#### TranscribeSync (C++ only)
+Performs a blocking (synchronous) transcription. Returns the result directly rather than via an event. **Not exposed to Blueprints** -- this method has no `UFUNCTION` macro and is intended for C++ callers that need an inline result. Use with caution as it blocks the calling thread.
+- **Input**: PCMData (`TArray<float>`), Config (`FWhisperConfig`)
+- **Output**: `FWhisperResult`
 
 #### LoadWavFile
 Loads a WAV file into a float array for processing.

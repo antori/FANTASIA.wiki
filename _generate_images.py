@@ -574,7 +574,11 @@ def gen_all():
     # 16. TTS Functions (shared)
     img = draw_blueprint_canvas([
         ("TTS Start", "function",
-         [("", E, True), ("Target", PIN_OBJECT, False), ("Text", PIN_STRING, False), ("ID", PIN_STRING, False)],
+         [("", E, True), ("Target", PIN_OBJECT, False), ("Text", PIN_STRING, False),
+          ("ID", PIN_STRING, False), ("B End Turn", PIN_BOOL, False)],
+         [("", E, True)]),
+        ("TTS End Turn", "function",
+         [("", E, True), ("Target", PIN_OBJECT, False)],
          [("", E, True)]),
         ("Get Sound", "pure",
          [("Target", PIN_OBJECT, False), ("ID", PIN_STRING, False)],
@@ -592,6 +596,9 @@ def gen_all():
          [],
          [("", E, True), ("ID", PIN_STRING, False)]),
         ("Partial Synthesis Ready", "event",
+         [],
+         [("", E, True), ("ID", PIN_STRING, False)]),
+        ("Playback Complete", "event",
          [],
          [("", E, True), ("ID", PIN_STRING, False)]),
     ])

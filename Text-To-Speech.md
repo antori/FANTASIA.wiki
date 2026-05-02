@@ -25,7 +25,18 @@ Input:
 
 * Target: the component through which to obtain the synthesis;
 * Text: the content to be synthesized. You can either send a simple sentence or use SSML tags to control the synthesis;
-* ID: the ID to store the synthesized audio for later retrieval (useful for pre-synthesis).
+* ID: the ID to store the synthesized audio for later retrieval (useful for pre-synthesis);
+* B End Turn (default: `false`): if `true`, marks this call as the **last** sentence of the current turn -- the consumer closes the Audio2Face session cleanly when this buffer drains and the **PlaybackComplete** event fires. If `false`, the stream stays open and the next `TTS Start` continues it. The typical wiring is to feed this pin from `IncomingLangGraphSentenceResponse`'s `End Stream` (or `IncomingGPTStreamResponse`'s `End Stream`) so a single `TTS Start` node handles both streamed sentences and the last-sentence signal without a Branch.
+
+The explicit end-of-turn signal is needed because streamed synthesis (e.g. ElevenLabs) usually completes faster than the upstream LLM produces the next sentence, so an empty playback queue isn't a reliable "turn over" signal -- inferring it would close the ACE session mid-turn.
+
+### TTS End Turn (EndTurn)
+
+Signals end-of-turn without synthesizing any new text. The common case is to use `TTS Start` with `B End Turn = true` instead (which folds the signal into the final sentence call); this standalone variant is for edge cases where you need to close the stream without a final sentence -- for example, the LLM produced no final message but you still want the avatar to reset.
+
+Input:
+
+* Target: the component on which to signal end-of-turn.
 
 ### Get Sound (TTSGetSound)
 
@@ -67,6 +78,14 @@ Data:
 
 * ID: a string representing the ID of the requested synthesis.
 
+### PlaybackComplete
+
+This event fires when a request's audio has finished **playing** (i.e. been drained into Audio2Face). It is a **separate** signal from `SynthesisReady`, which only tells you the HTTP response has arrived. Bind to this event when you need "agent finished speaking sentence N" semantics -- for example, to unmute the Whisper capture component after the agent's turn is over.
+
+Data:
+
+* ID: the caller-assigned ID passed to `TTS Start`.
+
 # REST TTS (Generic)
 
 The **RESTTTSComponent** is a generic, configurable REST-based TTS component that can communicate with any HTTP TTS endpoint. It serves as the base class for specialized TTS components (like ElevenLabs) and can also be used directly with custom endpoints by configuring the URL, headers, and body template.
@@ -89,18 +108,20 @@ It includes built-in support for Audio2Face streaming integration, automatic WAV
 
 The component can stream synthesized audio directly to NVidia Audio2Face for real-time lip-sync animation:
 
-- `A2Fpointer` (UACEAudioCurveSourceComponent) -- Reference to the ACE Audio Curve Source component
-- `EmotionParameters` (FAudio2FaceEmotion) -- Emotion parameters for facial animation
-- `A2FParameters` (UAudio2FaceParameters) -- Audio2Face animation configuration
-- `A2FProvider` (FName) -- Named provider identifier
+- `A2Fpointer` (`UObject*`) -- Reference to an ACE `UACEAudioCurveSourceComponent`. Exposed as `UObject*` because ACE types cannot be referenced directly in `UPROPERTY` (the dependency is resolved at runtime when the ACE plugin is present); cast to the concrete ACE type in your Blueprint or C++ code.
+- `EmotionParameters` (`FFantasiaAudio2FaceEmotion`) -- FANTASIA-local mirror struct for emotion parameters, used because the actual ACE struct cannot be exposed to Blueprints directly.
+- `A2FParameters` (`UObject*`) -- Reference to an ACE `UAudio2FaceParameters`, also exposed as `UObject*` for the same reason as `A2Fpointer`.
+- `A2FProvider` (`FName`) -- Named provider identifier.
+
+These properties only have an effect when the plugin was compiled with NVIDIA's ACE Reference plugin available; see the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for details.
 
 ## Functions
 
-Inherits the shared **TTS Start**, **Get Sound**, and **Get Raw Sound** functions described above.
+Inherits the shared **TTS Start**, **TTS End Turn**, **Get Sound**, and **Get Raw Sound** functions described above.
 
 ## Events
 
-Fires the shared **SynthesisReady** and **PartialSynthesisReady** events described above.
+Fires the shared **SynthesisReady**, **PartialSynthesisReady**, and **PlaybackComplete** events described above.
 
 ## Subclassing
 
