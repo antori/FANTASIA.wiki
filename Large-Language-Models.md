@@ -196,6 +196,16 @@ Data:
 * Role: a GPTRoleType representing the role;
 * End Stream: a boolean indicating whether this is the last chunk.
 
+### IncomingLangGraphSentenceResponse
+
+Fires during streaming when a complete sentence has been accumulated from the stream chunks. Streamed assistant text is buffered until sentence-ending punctuation is detected, then flushed as a single sentence. Particularly useful for feeding sentences to a TTS pipeline while streaming is still in progress; the final call has `End Stream` set to true with whatever text remained in the buffer.
+
+Data:
+
+* LangGraph Response: a complete sentence extracted from the stream;
+* Role: a GPTRoleType representing the role;
+* End Stream: a boolean indicating whether this is the last sentence.
+
 ### LangGraphThreadCreateResponse
 
 Fires when a thread creation request completes.
