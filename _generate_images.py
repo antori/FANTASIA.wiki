@@ -439,6 +439,7 @@ def gen_all():
             ("User", "neo4j", "text"),
             ("Password", "", "text"),
             ("Use SSL", "false", "bool"),
+            ("Transport", "Plain TCP (recommended)", "enum"),
         ]),
     ])
     img.save(os.path.join(OUT, "neo4j_config.png"))
