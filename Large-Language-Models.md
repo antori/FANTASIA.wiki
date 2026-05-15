@@ -218,7 +218,7 @@ Data:
 
 # Ollama (Deprecated)
 
-> **DEPRECATED**: OllamaComponent is deprecated and will be removed after UE 5.7. Use the **OpenAI-Compatible** component with the Ollama preset instead. Call `ApplyPreset(Ollama)` or use `MakeOllamaConfig()`.
+> **DEPRECATED**: OllamaComponent is deprecated and will be removed in a future release. Use the **OpenAI-Compatible** component with the Ollama preset instead. Call `ApplyPreset(Ollama)` or use `MakeOllamaConfig()`.
 
 The Ollama component allows to connect to an Ollama instance, allowing you to host your own LLM server running open source models.
 
@@ -232,7 +232,7 @@ The configuration section of the component has the following fields:
 
 # Groq (Deprecated)
 
-> **DEPRECATED**: GroqComponent is deprecated and will be removed after UE 5.7. Use the **OpenAI-Compatible** component with the Groq preset instead. Call `ApplyPreset(Groq)` or use `MakeGroqConfig()`.
+> **DEPRECATED**: GroqComponent is deprecated and will be removed in a future release. Use the **OpenAI-Compatible** component with the Groq preset instead. Call `ApplyPreset(Groq)` or use `MakeGroqConfig()`.
 
 The Groq component provides access to the accelerated inference service provided by Groq for most of the open source models available.
 
@@ -245,7 +245,7 @@ The configuration section of the component has the following fields:
 
 # OpenAI (Deprecated)
 
-> **DEPRECATED**: OpenAIComponent is deprecated and will be removed after UE 5.7. Use the **OpenAI-Compatible** component with the OpenAI preset instead. Call `ApplyPreset(OpenAI)` or use `MakeOpenAIConfig()`.
+> **DEPRECATED**: OpenAIComponent is deprecated and will be removed in a future release. Use the **OpenAI-Compatible** component with the OpenAI preset instead. Call `ApplyPreset(OpenAI)` or use `MakeOpenAIConfig()`.
 
 The OpenAI component provides access to the models provided by OpenAI. Check out the [video](https://www.youtube.com/watch?v=MMluEH7ciyo&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=7&ab_channel=FANTASIA) for an example.
 

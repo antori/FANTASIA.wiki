@@ -8,15 +8,7 @@
 .Automatic Speech Recognition
 [%collapsible]
 ====
-. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#whisper-local-asr[Whisper (Local)] +
-. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#azure-deprecated[Azure (Deprecated)]
-====
-
-.Natural Language Understanding
-[%collapsible]
-====
-. link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#shared-content[Shared content] +
-. link:https://github.com/antori82/FANTASIA/wiki/Natural-Language-Understanding#azure-deprecated[Azure (Deprecated)]
+. link:https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#whisper-local-asr[Whisper (Local)]
 ====
 
 .Logic Programming
@@ -62,8 +54,7 @@
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#shared-content[Shared content] +
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#rest-tts-generic[REST TTS (Generic)] +
 . link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#elevenlabs[ElevenLabs] +
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#azure-deprecated[Azure (Deprecated)] +
-. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#amazon-deprecated[Amazon (Deprecated)]
+. link:https://github.com/antori82/FANTASIA/wiki/Text-To-Speech#audio2face-lip-sync[Audio2Face lip-sync]
 ====
 
 .Animation

@@ -368,6 +368,15 @@ def gen_all():
         ("Audio", [
             ("Audio Device Index", "-1", "int"),
         ]),
+        ("Noise", [
+            ("Enable High Pass Filter", "true", "bool"),
+            ("High Pass Cutoff Hz", "100.0", "float"),
+            ("Enable Noise Gate", "true", "bool"),
+            ("Noise Gate Threshold Multiplier", "1.5", "float"),
+            ("Noise Gate Attenuation", "0.1", "float"),
+            ("Noise Gate Attack Ms", "5.0", "float"),
+            ("Noise Gate Release Ms", "100.0", "float"),
+        ]),
     ])
     img.save(os.path.join(OUT, "whisper_capture_config.png"))
     print("  whisper_capture_config.png")
@@ -404,15 +413,28 @@ def gen_all():
             ("Sample Rate", "16000", "int"),
             ("Streaming", "false", "bool"),
         ]),
-        ("Audio2Face", [
-            ("A2F Pointer", "None", "text"),
-            ("Emotion Parameters", "", "text"),
-            ("A2F Parameters", "None", "text"),
-            ("A2F Provider", "None", "text"),
-        ]),
     ])
     img.save(os.path.join(OUT, "rest_tts_config.png"))
     print("  rest_tts_config.png")
+
+    # 4b. UACERESTTTSComponent (FANTASIAACE companion plugin)
+    img = draw_config_panel("ACE REST TTS", [
+        ("Configuration", [
+            ("URL", "", "text"),
+            ("Headers", "", "map"),
+            ("Body Template", "", "multiline"),
+            ("Sample Rate", "16000", "int"),
+            ("Streaming", "false", "bool"),
+        ]),
+        ("TTS", [
+            ("A2F Pointer", "None", "text"),
+            ("A2F Parameters", "None", "text"),
+            ("A2F Provider", "None", "text"),
+            ("Emotion Parameters", "", "text"),
+        ]),
+    ])
+    img.save(os.path.join(OUT, "ace_rest_tts_config.png"))
+    print("  ace_rest_tts_config.png")
 
     # 5. ElevenLabsTTSComponent
     img = draw_config_panel("ElevenLabs TTS", [
@@ -610,8 +632,8 @@ def gen_all():
 
     # WhisperSubsystem config
     img = draw_config_panel("Whisper Subsystem", [
-        ("GPU", [
-            ("Use GPU", "true", "bool"),
+        ("Model", [
+            ("Backend", "CPU (built-in)", "enum"),
             ("GPU Device Index", "0", "int"),
         ]),
     ])

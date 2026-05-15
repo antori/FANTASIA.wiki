@@ -90,7 +90,7 @@ Data:
 
 The **RESTTTSComponent** is a generic, configurable REST-based TTS component that can communicate with any HTTP TTS endpoint. It serves as the base class for specialized TTS components (like ElevenLabs) and can also be used directly with custom endpoints by configuring the URL, headers, and body template.
 
-It includes built-in support for Audio2Face streaming integration, automatic WAV header detection, and 16 kHz resampling.
+It includes automatic WAV header detection and 16 kHz resampling. The core component is **ACE-agnostic** -- it has no knowledge of NVIDIA Audio2Face and loads on any system. Lip-sync animation is provided by the optional **FANTASIAACE** companion plugin (see [Audio2Face lip-sync](#audio2face-lip-sync) below).
 
 <p align="center">
   <img src="images/rest_tts_config.png"/>
@@ -98,22 +98,11 @@ It includes built-in support for Audio2Face streaming integration, automatic WAV
 
 ## Configuration
 
-- `URL` (FString) -- The base TTS endpoint URL
+- `URL` (FString) -- The base TTS endpoint URL (`Config`-backed)
 - `Headers` (map of FString to FString) -- HTTP headers to include in requests (e.g. authorization, content type)
-- `BodyTemplate` (FString, multiline) -- JSON body template for the HTTP request. Use this to define the request structure your TTS endpoint expects.
-- `SampleRate` (int32) -- Expected sample rate of the returned audio (default: 16000)
+- `BodyTemplate` (FString, multiline) -- JSON body template for the HTTP request. Use `{text}` as the placeholder for the synthesis text. If empty, a GET request is made with `{text}` URL-encoded into the URL (`Config`-backed).
+- `SampleRate` (int32) -- Expected sample rate of the returned audio, used when no WAV header is present (default: 16000)
 - `bStreaming` (bool) -- Enable streaming mode for chunked audio delivery (default: false)
-
-## Audio2Face Integration
-
-The component can stream synthesized audio directly to NVidia Audio2Face for real-time lip-sync animation:
-
-- `A2Fpointer` (`UObject*`) -- Reference to an ACE `UACEAudioCurveSourceComponent`. Exposed as `UObject*` because ACE types cannot be referenced directly in `UPROPERTY` (the dependency is resolved at runtime when the ACE plugin is present); cast to the concrete ACE type in your Blueprint or C++ code.
-- `EmotionParameters` (`FFantasiaAudio2FaceEmotion`) -- FANTASIA-local mirror struct for emotion parameters, used because the actual ACE struct cannot be exposed to Blueprints directly.
-- `A2FParameters` (`UObject*`) -- Reference to an ACE `UAudio2FaceParameters`, also exposed as `UObject*` for the same reason as `A2Fpointer`.
-- `A2FProvider` (`FName`) -- Named provider identifier.
-
-These properties only have an effect when the plugin was compiled with NVIDIA's ACE Reference plugin available; see the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for details.
 
 ## Functions
 
@@ -121,7 +110,7 @@ Inherits the shared **TTS Start**, **TTS End Turn**, **Get Sound**, and **Get Ra
 
 ## Events
 
-Fires the shared **SynthesisReady**, **PartialSynthesisReady**, and **PlaybackComplete** events described above.
+Fires the shared **SynthesisReady**, **PartialSynthesisReady**, and **PlaybackComplete** events described above. With the bare core component (no playback consumer attached), **PlaybackComplete** fires immediately after synthesis completes.
 
 ## Subclassing
 
@@ -129,6 +118,26 @@ RESTTTSComponent is designed to be subclassed. Override these protected virtual 
 
 - `BuildSynthesisRequest` -- Customize how the HTTP request is built from the text and ID
 - `ProcessResponse` -- Customize how the raw HTTP response is parsed into audio data
+- `WakeConsumer` -- Hook called after each audio chunk lands; a subclass consumer overrides it to drain the per-call playback buffers
+- `EndTurn` -- Virtual; a subclass overrides it to implement end-of-turn finalization
+
+# Audio2Face lip-sync
+
+Audio2Face lip-sync animation is provided by the optional **FANTASIAACE** companion plugin. As of FANTASIA 2.0, lip-sync is a pluggable extension rather than a build flag baked into the core plugin:
+
+- The core **FANTASIA** plugin has no ACE knowledge and loads on any system.
+- The **FANTASIAACE** plugin hard-depends on FANTASIA and on NVIDIA's `NV_ACE_Reference` plugin. Install it only when you want lip-sync.
+
+FANTASIAACE adds the **UACERESTTTSComponent**, a subclass of `URESTTTSComponent` that animates a Metahuman face from the synthesized audio. Use this component in place of a plain `RESTTTSComponent` (or `ElevenLabsTTSComponent`) when you want lip-sync. It inherits all TTS functions and events and adds the following Audio2Face properties:
+
+- `A2Fpointer` (`UACEAudioCurveSourceComponent`) -- The ACE audio-curve-source component that receives the animation.
+- `A2FParameters` (`UAudio2FaceParameters`) -- Audio2Face animation configuration object.
+- `A2FProvider` (`FName`) -- Named provider for the Audio2Face animation pipeline.
+- `EmotionParameters` (`FAudio2FaceEmotion`) -- Emotion parameters passed to Audio2Face during streaming (the real ACE struct).
+
+Because these are exposed by the companion plugin, they are strongly typed -- no `UObject*` indirection. The component also overrides `EndTurn()` so that, when `TTS Start` is called with `B End Turn = true`, the Audio2Face stream closes cleanly on the last sentence and the **PlaybackComplete** event fires once playback has fully drained.
+
+See the [Animation](https://github.com/antori82/FANTASIA/wiki/Animation) page and the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for setup details.
 
 # ElevenLabs
 
@@ -155,80 +164,10 @@ Fine-tune the voice characteristics:
 
 ## Functions
 
-Inherits all functions from **RESTTTSComponent** (TTS Start, Get Sound, Get Raw Sound).
+Inherits all functions from **RESTTTSComponent** (TTS Start, TTS End Turn, Get Sound, Get Raw Sound).
 
 ## Events
 
-Inherits all events from **RESTTTSComponent** (SynthesisReady, PartialSynthesisReady).
+Inherits all events from **RESTTTSComponent** (SynthesisReady, PartialSynthesisReady, PlaybackComplete).
 
----
-
-# Azure (Deprecated)
-
-> **DEPRECATED**: AzureTTSComponent is deprecated and will be removed after UE 5.7. Use **RESTTTSComponent** instead for a generic, configurable TTS solution.
-
-The AzureTTS component allows to call Microsoft Azure's service for Speech Synthesis.
-
-## Configuration
-
-The configuration section of the component has the following fields:
-
-* Language: the language code in which to synthsize audio (e.g. en-US, it-IT, etc...);
-* Voice: the identifier of the voice to use during synthesis;
-* Key: the secret key to access the service;
-* Region: the availability region of the synthetic voice service;
-* Endpoint (Optional): if you are using a custom speech synthesis, you can put the endpoint here.
-
-# Amazon (Deprecated)
-
-> **DEPRECATED**: AWSPollyComponent is deprecated and will be removed after UE 5.7. Use **RESTTTSComponent** instead for a generic, configurable TTS solution.
-
-The AWSPolly component allows to call Amazon Polly service for Speech Synthesis. Since Amazon Polly provides text alignment information, too, specific functions are implemented in this component. Check out the [video](https://www.youtube.com/watch?v=jHWRiIPh2f4&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=6&ab_channel=FANTASIA) for an example.
-
-## Configuration
-
-The configuration section of the component has the following fields:
-
-* Voice: the identifier of the voice to use during synthesis;
-* Voice type: either Neural or Standard, depending on the voice used;
-* Access key: the access key provided by Amazon to access the service;
-* Secret access key: the secret access key provided by Amazon to access the service.
-
-## Functions
-
-### TTSStart
-
-The TTSStart function for the AWSPolly component can also be used to request lipsync information after obtaining the audio.
-
-Input:
-
-* Target: the component through which to obtain the synthesis;
-* SSML: the content to be synthesized. You can either send a simple sentence or use SSML tags to control the synthesis. \<speak\> tags are added automatically so there is no need to insert these;
-* ID: the ID to store the synthesized audio for later retrieval (useful for pre-synthesis);
-* Get LipSync: a boolean value to indicate that lipsync data should be obtained, too.
-
-### Get Lipsync
-
-This function return aligned text information, as obtained from the Amazon Polly service.
-
-Input:
-
-* Target: the component through which to obtain the Lipsync;
-* ID: the ID of the synthesized audio.
-
-Output:
-
-Return value: an array of TTSTimedStructs containing information about the start time of each phoneme.
-
-### Get Notifies
-
-Since AWS Polly fully supports SSML, using the \<mark\> tag will produce timing information for specific words. Please refer to SSML documentation for information about the use of the \<mark\> tag. This only works with Standard voices. This function returns the code and the timing of marked words, as obtained from the Amazon Polly service.
-
-Input:
-
-* Target: the component through which to obtain the \<mark\> notifies;
-* ID: the ID of the synthesized audio.
-
-Output:
-
-Return value: an array of TTSTimedStructs containing information about the timing of each word.
+> For ElevenLabs **with** Audio2Face lip-sync, use the `UACERESTTTSComponent` from the FANTASIAACE companion plugin and point it at the ElevenLabs endpoint, or subclass it. See [Audio2Face lip-sync](#audio2face-lip-sync) above.

@@ -2,7 +2,7 @@
 
 FANTASIA provides local Automatic Speech Recognition through an integrated [whisper.cpp](https://github.com/ggerganov/whisper.cpp) engine. This allows fully offline speech-to-text without any cloud dependency. The system consists of three parts: a **WhisperSubsystem** for model management, a **WhisperCaptureComponent** for microphone-based audio capture and transcription, and a **WhisperBlueprintLibrary** of static helper functions.
 
-GPU acceleration via CUDA is supported when available.
+The transcription engine runs on the CPU by default. On machines with an NVIDIA GPU, transcription can be moved to CUDA at runtime by setting the subsystem's `Backend` to GPU -- no plugin rebuild required (see [WhisperSubsystem](#whispersubsystem) below).
 
 ## Data types
 
@@ -36,6 +36,13 @@ Subsystem lifecycle status:
 - **Ready** -- Model loaded, ready for transcription
 - **Processing** -- Transcription in progress
 - **Error** -- An error occurred
+
+### EWhisperBackend
+
+Selects which engine performs transcription:
+
+- **CPU (built-in)** -- The static-linked CPU build that always ships with FANTASIA. Works on any machine.
+- **GPU (CUDA, dropped-in DLL)** -- Loads `fantasia_whisper_cuda.dll` from the plugin's `Binaries/Win64/` folder at runtime. If the DLL is missing or cannot link, the subsystem falls back to CPU with a warning.
 
 ### FWhisperConfig
 
@@ -92,8 +99,8 @@ The **UWhisperSubsystem** is a Game Instance Subsystem that manages the Whisper 
 
 ### Configuration
 
-- `bUseGPU` (bool) -- Enable GPU acceleration via CUDA (default: true)
-- `GPUDeviceIndex` (int32) -- GPU device to use (default: 0)
+- `Backend` (EWhisperBackend) -- Which engine to use for transcription (default: `CPU`). Set this **before** calling any `LoadModel` function -- the backend choice is locked in at model load time. Selecting `GPU` loads `fantasia_whisper_cuda.dll` at runtime; if it is missing or cannot link, the subsystem falls back to CPU. This property is `Config`-backed, so it persists in `DefaultGame.ini`.
+- `GPUDeviceIndex` (int32) -- CUDA device index to use; 0 = first device. Only relevant when `Backend` is `GPU` (default: 0, `Config`-backed).
 
 ### Functions
 
@@ -125,7 +132,7 @@ Returns the current subsystem status.
 - **Output**: EWhisperStatus
 
 #### IsGPUSupported (Static)
-Returns whether CUDA GPU acceleration is available on this system.
+Returns whether a GPU Whisper backend is available -- that is, whether `fantasia_whisper_cuda.dll` is present in the plugin's `Binaries/Win64/` folder. Note this does **not** verify that the CUDA runtime itself resolves; a model load with `Backend = GPU` may still fall back to CPU if the DLL cannot actually link.
 - **Output**: bool
 
 #### TranscribeAudioFile
@@ -197,15 +204,27 @@ The **UWhisperCaptureComponent** is an Actor Component (`BlueprintSpawnableCompo
 
 ### Configuration
 
+The **Capture** category:
+
 - `TranscriptionConfig` (FWhisperConfig) -- Whisper configuration to use for transcription
 - `bStreamingMode` (bool) -- Enable streaming mode for continuous transcription (default: false)
 - `StreamingIntervalSeconds` (float) -- How often to transcribe in streaming mode (range: 1.0-30.0, default: 5.0)
 - `StreamingOverlapSeconds` (float) -- Overlap between streaming chunks to avoid cutting words (range: 0.0-5.0, default: 1.0)
 - `MaxBufferDurationSeconds` (float) -- Maximum audio buffer size before auto-transcription (range: 1.0-300.0, default: 30.0)
-- `VadEnergyThreshold` (float) -- Energy threshold for voice activity detection (range: 0.0-1.0, default: 0.01)
+- `VadEnergyThreshold` (float) -- Minimum peak amplitude to consider as speech (voice activity gate); set to 0.0 to disable VAD filtering (range: 0.0-1.0, default: 0.01)
 - `bAutoDetectSpeech` (bool) -- Automatically detect speech start/end (default: true)
 - `SilenceTimeoutSeconds` (float) -- Seconds of silence before auto-stopping (range: 0.3-10.0, default: 1.5)
 - `AudioDeviceIndex` (int32) -- Audio input device index; -1 = system default
+
+The **Noise** category controls signal conditioning applied to captured audio before it reaches Whisper. All of these properties are `Config`-backed (persisted in `DefaultGame.ini`):
+
+- `bEnableHighPassFilter` (bool) -- Apply a high-pass filter to remove low-frequency rumble such as AC hum, fan noise, and breath thumps (default: true)
+- `HighPassCutoffHz` (float) -- High-pass cutoff frequency; 80-120 Hz works well for speech (range: 20.0-300.0, default: 100.0)
+- `bEnableNoiseGate` (bool) -- Apply a soft noise gate that attenuates audio below a multiple of the measured noise floor; run `CalibrateNoiseFloor` first for best results (default: true)
+- `NoiseGateThresholdMultiplier` (float) -- Audio below this multiple of the measured noise floor is attenuated; falls back to `VadEnergyThreshold` if no calibration was done (range: 1.0-10.0, default: 1.5)
+- `NoiseGateAttenuation` (float) -- How much to attenuate noise as a linear gain (0.0 = silence, 1.0 = passthrough); 0.1 ≈ -20 dB (range: 0.0-1.0, default: 0.1)
+- `NoiseGateAttackMs` (float) -- Attack time in milliseconds -- how fast the gate opens for speech (range: 1.0-100.0, default: 5.0)
+- `NoiseGateReleaseMs` (float) -- Release time in milliseconds -- how fast the gate closes after speech (range: 10.0-500.0, default: 100.0)
 
 ### Functions
 
@@ -346,67 +365,3 @@ Returns information about all model files found in the default directory.
 Extracts model metadata from a file path.
 - **Input**: FilePath (FString)
 - **Output**: FWhisperModelInfo
-
----
-
-# Azure (Deprecated)
-
-> **DEPRECATED**: AzureASRComponent is deprecated and will be removed after UE 5.7. Use **WhisperCaptureComponent** instead for local, offline speech recognition.
-
-This component provides access to the Automatic Speech Recognition service from Microsoft Azure. It supports both continuous and one shot recognition in multiple languages. Check out the [video](https://www.youtube.com/watch?v=IpeoVG7D9gw&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=4&ab_channel=FANTASIA) to see how to combine ASR with database querying.
-
-## Configuration
-
-The configuration section of the component has the following fields:
-
-* Key: specify here secret key you obtained from the Azure Speech Service. Please refer to Microsoft's [documentation](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/index-speech-to-text) to set up your service;
-* Region: specify here the availability region of your Microsoft service;
-* Language: specify here the language code your service is set up for (e.g. en-US, it-IT, etc...)
-* Endpoint [Optional]: in case you are using an Azure custom speech service, you can specify the endpoint here.
-
-
-## Data types
-
-### AzureASREnum
-
-This enum type defines the ASR modes available with the Azure component. Values are:
-
-* ASR_ONESHOT: represents one shot recognition for the ASR_Start function
-* ASR_CONTINUOUS: represents continuous recognition for the ASR_Start function
-
-## Functions
-
-### ASR Start
-
-This function starts streaming audio from the main microphone to the ASR service.
-
-Input:
-
-* Target: the ASR component to send audio through
-* Mode: ASR_SHOT activates automatic end of speech detection. Streaming will stop as soon as two seconds of silence are detected. ASR_CONTINUOUS activates continuous recognition. Audio will keep streaming towards Azure until the service is stopped.
-
-### ASR Stop
-
-This function stops streaming audio from the main microphone to the ASR service. It is only needed when ASR has been started with the ASR_CONTINUOUS option.
-
-Input:
-
-* Target: the ASR component to send audio through
-
-## Events
-
-### Incoming Final Message
-
-This event fires when the Azure service detects the end-of-speech, both for ASR_ONESHOT and for ASR_CONTINUOUS configurations. When ASR_CONTINUOUS is used, however, audio will keep being streamed even after this event is fired so that a new transcription can immediately start without calling the ASR_Start function again. Please consider this will cost more on the Azure service.
-
-Data:
-
-* Message: the audio transcription after detecting end-of-speech.
-
-### Incoming Partial Message
-
-This event fires every time a new word is detected by the Azure service. It only works for the ASR_CONTINUOUS configuration.
-
-Data:
-
-* Message: the partially transcribed audio each time a new word is available while streaming.
