@@ -15,6 +15,8 @@ FANTASIA provides components for:
 
 # Installation
 
+> **⚠️ Git LFS required.** FANTASIA stores its prebuilt binaries -- the Win64 plugin DLLs, third-party static libraries, and the optional GPU Whisper stack -- in [Git LFS](https://git-lfs.com/) (routed by `.gitattributes` for `*.dll`, `*.lib`, `*.so`, `*.a`, `*.dylib`, `*.bin`, etc.). Install `git lfs` **before** cloning, and run `git lfs install` once per machine. If you cloned without LFS or downloaded the GitHub "Code → Download ZIP" archive, the files under `Binaries/Win64/` and `ThirdParty/` will be ~130-byte text pointers instead of real binaries and the plugin will fail to load. Fix an existing clone with `git lfs pull`; otherwise re-clone with LFS enabled.
+
 To install FANTASIA in your Unreal Engine project, copy the `FANTASIA` folder from this repository into the `Plugins` folder under your project's root. If you are not using other project-specific plugins, you may have to create the `Plugins` folder yourself.
 
 If everything goes well, you should see FANTASIA listed as active in the Plugins menu in your Unreal project.
