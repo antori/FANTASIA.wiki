@@ -15,15 +15,30 @@ FANTASIA provides components for:
 
 # Installation
 
-> **⚠️ Git LFS required.** FANTASIA stores its prebuilt binaries -- the Win64 plugin DLLs, third-party static libraries, and the optional GPU Whisper stack -- in [Git LFS](https://git-lfs.com/) (routed by `.gitattributes` for `*.dll`, `*.lib`, `*.so`, `*.a`, `*.dylib`, `*.bin`, etc.). Install `git lfs` **before** cloning, and run `git lfs install` once per machine. If you cloned without LFS or downloaded the GitHub "Code → Download ZIP" archive, the files under `Binaries/Win64/` and `ThirdParty/` will be ~130-byte text pointers instead of real binaries and the plugin will fail to load. Fix an existing clone with `git lfs pull`; otherwise re-clone with LFS enabled.
+Installing FANTASIA is a three-step process:
 
-To install FANTASIA in your Unreal Engine project, copy the `FANTASIA` folder from this repository into the `Plugins` folder under your project's root. If you are not using other project-specific plugins, you may have to create the `Plugins` folder yourself.
+1. **Clone the repository with Git LFS.** A small set of prebuilt binaries lives in LFS (`*.dll`, `*.lib`, `*.a`, `*.so`, `*.dylib`, `*.bin`, routed by `.gitattributes`). Install [Git LFS](https://git-lfs.com/), then run `git lfs install` once per machine **before** cloning. A clone without LFS, or the GitHub "Code → Download ZIP" archive, leaves these files as ~130-byte text pointers instead of real binaries, and the plugin will fail to load. Fix an existing clone with `git lfs pull`.
 
-If everything goes well, you should see FANTASIA listed as active in the Plugins menu in your Unreal project.
+2. **Run the bootstrap script.** From inside the plugin folder (`Plugins/FANTASIA/FANTASIA`), run:
 
-Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=2&ab_channel=FANTASIA) for an example.
+   * `bootstrap.bat` on Windows
+   * `bootstrap.sh` on Linux/macOS
 
-A plain copy is enough to get every component working out of the box. The two features that used to require a plugin recompile -- GPU-accelerated Whisper and NVIDIA Audio2Face lip-sync -- no longer do, as of FANTASIA 2.0.
+   With no arguments the script fetches everything FANTASIA needs at runtime or build time from the [`runtime-v2.0` GitHub Release](https://github.com/antori82/FANTASIA/releases/tag/runtime-v2.0):
+
+   * the default Whisper model (`Resources/ggml-large-v3-turbo-q5_0.bin`, ~574 MB)
+   * the GPU Whisper stack -- `fantasia_whisper_cuda.dll`, the `ggml-*` backends, and the NVIDIA CUDA 13 runtime DLLs (~540 MB, used only if you switch `Backend` to `GPU`)
+   * the Win64 build-time static libraries -- aGrUM, gRPC, OpenSSL (~330 MB, only needed if you recompile the plugin from C++)
+
+   The script is idempotent (already-present files are size-checked and skipped), uses only `curl` and `tar` (both built into Windows 10+ and standard on Linux/macOS), and accepts opt-outs if you don't want everything: `--runtime-only` skips the build deps, `--model-only`, `--gpu-only`, and `--deps-only` fetch just one group, and `--force` re-downloads everything.
+
+   This is a change from earlier 2.0 builds, where these artifacts were tracked in LFS. They moved out of LFS into the Release so that the bandwidth quota for public-repo Releases (much more generous than for LFS) covers the heavy downloads. The end-user experience is the same: clone, run bootstrap, copy into your project.
+
+3. **Copy the plugin into your project.** Copy the `FANTASIA` folder into the `Plugins` folder under your Unreal project's root. If you are not using other project-specific plugins, you may have to create the `Plugins` folder yourself.
+
+If everything goes well, you should see FANTASIA listed as active in the Plugins menu in your Unreal project. Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=2&ab_channel=FANTASIA) for an example.
+
+The features that used to require a plugin recompile -- GPU-accelerated Whisper and NVIDIA Audio2Face lip-sync -- no longer do, as of FANTASIA 2.0. See the sections below.
 
 ## Engine compatibility
 
@@ -76,15 +91,32 @@ Unreal does **not** compare the version string (`5.6.0`) shown in the launcher. 
 
 Whisper transcription runs on the **CPU** by default, using the static-linked build that always ships with FANTASIA. This works on any machine with no setup.
 
-To run transcription on an NVIDIA GPU instead:
+If you ran the bootstrap script during installation, the prebuilt GPU stack is already in `Plugins/FANTASIA/FANTASIA/Binaries/Win64/`. To switch to GPU:
 
-1. Make sure the prebuilt CUDA stack is present in `Plugins/FANTASIA/FANTASIA/Binaries/Win64/`. It ships with the plugin -- the key file is `fantasia_whisper_cuda.dll`, accompanied by the `ggml-*.dll` backends and the NVIDIA CUDA runtime DLLs.
-2. In your Blueprint or in `DefaultGame.ini`, set the **WhisperSubsystem**'s `Backend` property to **GPU** (see [Automatic Speech Recognition](https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#whispersubsystem)).
-3. Reopen the editor. That is the entire process -- no plugin rebuild, no separate CUDA Toolkit install, no manual file copy.
+1. In your Blueprint or in `DefaultGame.ini`, set the **WhisperSubsystem**'s `Backend` property to **GPU** (see [Automatic Speech Recognition](https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition#whispersubsystem)).
+2. Reopen the editor. That is the entire process -- no plugin rebuild, no separate CUDA Toolkit install, no manual file copy.
 
-If the GPU DLL is missing or cannot link on the target machine, the subsystem automatically falls back to CPU with a warning, so this is always safe to leave on.
+If `fantasia_whisper_cuda.dll` is missing or cannot link on the target machine, the subsystem automatically falls back to CPU with a warning, so this is always safe to leave on.
 
-> **Compatibility**: the prebuilt CUDA DLLs target the NVIDIA CUDA 13 runtime and are kernel-compiled for RTX 40-series (sm_89) GPUs. They will load on other modern NVIDIA GPUs, but for best results on a different architecture -- or after an NVIDIA CUDA major-version bump -- rebuild them locally with `build_whisper_cuda.bat --shared` (requires the CUDA Toolkit, CMake 3.24+, and Visual Studio 2022).
+If you skipped the bootstrap or ran it with `--runtime-only` / `--model-only` and now want GPU support, just rerun:
+
+```
+bootstrap.bat --gpu-only
+```
+
+(or `bootstrap.sh --gpu-only` on Linux/macOS).
+
+### Compatibility and the build-it-yourself fallback
+
+The prebuilt CUDA stack in the `runtime-v2.0` Release targets the NVIDIA CUDA 13 runtime and is kernel-compiled for RTX 40-series (sm_89) GPUs. It will load on other modern NVIDIA GPUs and most cuBLAS-heavy ops will work, but kernel coverage outside sm_89 is limited.
+
+For best results on a different architecture -- or after an NVIDIA CUDA major-version bump -- rebuild the GPU stack locally:
+
+```
+build_whisper_cuda.bat --shared
+```
+
+This requires the NVIDIA CUDA Toolkit, CMake 3.24+, and Visual Studio 2022 (or the equivalent toolchain on Linux). The output drops into `Binaries/Win64/` in the same layout the bootstrap would have produced, so the `Backend = GPU` switch picks it up unchanged.
 
 ## Audio2Face lip-sync (FANTASIAACE)
 
