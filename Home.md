@@ -23,6 +23,53 @@ Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn
 
 A plain copy is enough to get every component working out of the box. The two features that used to require a plugin recompile -- GPU-accelerated Whisper and NVIDIA Audio2Face lip-sync -- no longer do, as of FANTASIA 2.0.
 
+## Engine compatibility
+
+When you open a project after dropping FANTASIA into `Plugins/`, Unreal may report:
+
+> The following modules are missing or built with a different engine version: FANTASIA. Would you like to rebuild them now?
+
+This can appear **even when your engine is nominally the same version** (e.g. both say "5.6"). Here's why, and what to do.
+
+### What Unreal actually checks
+
+Unreal does **not** compare the version string (`5.6.0`) shown in the launcher. Each prebuilt module ships with a `Binaries/Win64/UnrealEditor.modules` file containing a `BuildId`. That `BuildId` is the **`CompatibleChangelist`** of the exact engine build FANTASIA was compiled against (found in `Engine/Build/Build.version`). When the editor loads the plugin, it compares that stored `BuildId` against **your** engine's `CompatibleChangelist`. If they differ, you get the message above -- the word "version" is misleading; it's really a changelist-level check.
+
+### What this means in practice
+
+- **Patch updates within a minor version are fine.** A plugin built for 5.6 loads on 5.6.0, 5.6.1, 5.6.2, ... from the Epic Launcher, because Epic keeps `CompatibleChangelist` frozen across hotfixes. You do **not** need a fresh download for every patch.
+
+- **Each minor version needs its matching FANTASIA build.** 5.6 and 5.7 have different `CompatibleChangelist` values, so a 5.6 plugin will not load in 5.7 and vice-versa. Use the repository branch that matches your engine's minor version:
+
+  | Unreal Engine minor | FANTASIA branch |
+  | --- | --- |
+  | 5.7 | `Development` (until promoted to `main`) |
+  | 5.6 | `main` |
+  | 5.5 | `5.5` |
+  | 5.3 | `5.3` |
+  | 5.2, 5.0, 4.27, 4.26 | the correspondingly-named branch |
+
+- **Epic Launcher engines and source builds differ.** Each source-built UE engine has its own `CompatibleChangelist`, distinct from the Launcher release, so the prebuilt DLL can't load -- you'll rebuild the plugin against your source engine and the IDs match by construction.
+
+### How to fix it
+
+1. **Confirm your engine build.** Open `.../Engine/Build/Build.version` and note `CompatibleChangelist`. Compare it to the `BuildId` in the FANTASIA plugin's `Binaries/Win64/UnrealEditor.modules`. If they differ, that's the cause.
+
+2. **Install the matching engine.** The simplest fix: use the same minor version of Unreal **from the Epic Launcher** as the FANTASIA branch you downloaded.
+
+3. **If you have a C++ toolchain** (Visual Studio with the C++ workload), you can simply click **"Yes"** at the rebuild prompt -- Unreal will recompile FANTASIA against your engine and the IDs then match by construction. This is the expected path for source-built engines. After the rebuild, the regenerated `UnrealEditor.modules` matches your engine, so you can copy that `Binaries/` folder to other projects on the same engine without rebuilding again.
+
+4. **If you do not have a compiler** (Blueprint-only project), do **not** click "Yes" -- the rebuild will fail and the plugin won't load. Instead, download the FANTASIA branch built for your exact Unreal minor version, and use a matching Unreal install from the Epic Launcher.
+
+### Quick reference
+
+| Situation | Prebuilt DLL loads? |
+| --- | --- |
+| Same minor, different patch (5.6.0 ↔ 5.6.1, Launcher) | ✅ Yes |
+| Different minor (5.6 ↔ 5.7) | ❌ No -- switch FANTASIA branch |
+| Source-built engine | ❌ No -- rebuild required |
+| Rare ABI-breaking hotfix within a minor | ❌ No -- update FANTASIA |
+
 ## GPU acceleration for Whisper
 
 Whisper transcription runs on the **CPU** by default, using the static-linked build that always ships with FANTASIA. This works on any machine with no setup.
