@@ -13,13 +13,13 @@ FANTASIA 2.0 makes lip-sync a pluggable extension:
 
 ## UACERESTTTSComponent
 
-FANTASIAACE adds a single component, **UACERESTTTSComponent**, which subclasses the core `URESTTTSComponent`. It animates a Metahuman face directly from synthesized TTS audio: as the REST TTS base class produces audio buffers, the ACE subclass drains them through an async consumer task and feeds them to NVIDIA Audio2Face.
+FANTASIAACE adds **UACERESTTTSComponent**, which subclasses the core `URESTTTSComponent`. It animates a Metahuman face directly from synthesized TTS audio: as the REST TTS base class produces audio buffers, the ACE subclass drains them through an async consumer task and feeds them to NVIDIA Audio2Face.
 
 <p align="center">
   <img src="images/ace_rest_tts_config.png"/>
 </p>
 
-Use it in place of a plain `RESTTTSComponent` (or `ElevenLabsTTSComponent`) whenever you want lip-sync. It inherits all the TTS functions and events documented on the [Text To Speech](https://github.com/antori82/FANTASIA/wiki/Text-To-Speech) page, and adds strongly-typed Audio2Face properties:
+Use it in place of a plain `RESTTTSComponent` whenever you want lip-sync and you are talking to a custom TTS endpoint. It inherits all the TTS functions and events documented on the [Text To Speech](https://github.com/antori82/FANTASIA/wiki/Text-To-Speech) page, and adds strongly-typed Audio2Face properties:
 
 - `A2Fpointer` (`UACEAudioCurveSourceComponent`) -- The ACE audio-curve-source component that receives the animation.
 - `A2FParameters` (`UAudio2FaceParameters`) -- Audio2Face animation configuration object.
@@ -28,6 +28,29 @@ Use it in place of a plain `RESTTTSComponent` (or `ElevenLabsTTSComponent`) when
 
 It also overrides `EndTurn()` so that, when `TTS Start` is called with `B End Turn = true`, the Audio2Face session is finalized cleanly on the last sentence of a turn and the **PlaybackComplete** event fires once playback has fully drained -- the usual signal to, for example, unmute the [Whisper](https://github.com/antori82/FANTASIA/wiki/Automatic-Speech-Recognition) capture component.
 
+## UACEElevenLabsTTSComponent
+
+For the common case of ElevenLabs voice synthesis combined with Audio2Face lip-sync, FANTASIAACE also provides **UACEElevenLabsTTSComponent** -- a `UACERESTTTSComponent` subclass that overrides `BuildSynthesisRequest` to target the ElevenLabs streaming API.
+
+<p align="center">
+  <img src="images/ace_elevenlabs_config.png"/>
+</p>
+
+Use it in place of `UElevenLabsTTSComponent` whenever you want lip-sync. It inherits the A2F properties listed above (`A2Fpointer`, `A2FParameters`, `A2FProvider`, `EmotionParameters`) plus the full TTS event surface, and adds the ElevenLabs configuration:
+
+**Configuration**
+- `VoiceID` (`FString`, `Config`-backed) -- ElevenLabs voice ID to use for synthesis.
+- `ModelID` (`FString`, `Config`-backed) -- ElevenLabs model ID (e.g. `"eleven_monolingual_v1"`).
+- `Key` (`FString`, `Config`-backed) -- ElevenLabs API key.
+
+**Voice Settings**
+- `stability` (`float`, 0.0-1.0) -- voice stability (lower is more variable).
+- `similarity_boost` (`float`, 0.0-1.0) -- similarity to the original voice.
+- `style` (`float`, 0.0-1.0) -- speaking-style exaggeration.
+- `use_speaker_boost` (`bool`) -- apply the ElevenLabs speaker-boost filter.
+
+This is the simplest path to a talking, lip-syncing avatar: pick a MetaHuman, drop a `UACEElevenLabsTTSComponent` on it, wire your LLM stream into `TTS Start`.
+
 ## Installation
 
-FANTASIAACE requires NVIDIA's official `NV_ACE_Reference` plugin. See the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for setup steps, and NVIDIA's [ACE documentation](https://docs.nvidia.com/ace/latest/index.html) for the Audio2Face service itself.
+FANTASIAACE requires NVIDIA's `NV_ACE_Reference` plugin. The easiest way to fetch it is `bootstrap.bat --ace` from inside the plugin folder, which downloads NVIDIA's plugin recompiled for UE 5.7 into `FANTASIA/ACE-UE57-Bundle/NV_ACE_Reference/` and prints the manual MetaHuman setup steps. See the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for the full flow, and NVIDIA's [ACE documentation](https://docs.nvidia.com/ace/latest/index.html) for the Audio2Face service itself.

@@ -170,4 +170,4 @@ Inherits all functions from **RESTTTSComponent** (TTS Start, TTS End Turn, Get S
 
 Inherits all events from **RESTTTSComponent** (SynthesisReady, PartialSynthesisReady, PlaybackComplete).
 
-> For ElevenLabs **with** Audio2Face lip-sync, use the `UACERESTTTSComponent` from the FANTASIAACE companion plugin and point it at the ElevenLabs endpoint, or subclass it. See [Audio2Face lip-sync](#audio2face-lip-sync) above.
+> For ElevenLabs **with** Audio2Face lip-sync, use the dedicated `UACEElevenLabsTTSComponent` from the FANTASIAACE companion plugin. It is a `UACERESTTTSComponent` subclass that targets the ElevenLabs streaming API directly and exposes the same `VoiceID` / `ModelID` / `Key` / voice-settings properties as `UElevenLabsTTSComponent`, with the A2F integration plumbed in. See the [Animation](https://github.com/antori82/FANTASIA/wiki/Animation) page.

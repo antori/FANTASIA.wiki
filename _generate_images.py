@@ -436,6 +436,29 @@ def gen_all():
     img.save(os.path.join(OUT, "ace_rest_tts_config.png"))
     print("  ace_rest_tts_config.png")
 
+    # 4c. UACEElevenLabsTTSComponent (FANTASIAACE companion plugin)
+    img = draw_config_panel("ACE ElevenLabs TTS", [
+        ("Configuration", [
+            ("Voice ID", "", "text"),
+            ("Model ID", "", "text"),
+            ("Key", "", "text"),
+        ]),
+        ("Voice Settings", [
+            ("Stability", "0.0", "float"),
+            ("Similarity Boost", "0.0", "float"),
+            ("Style", "0.0", "float"),
+            ("Use Speaker Boost", "false", "bool"),
+        ]),
+        ("TTS", [
+            ("A2F Pointer", "None", "text"),
+            ("A2F Parameters", "None", "text"),
+            ("A2F Provider", "None", "text"),
+            ("Emotion Parameters", "", "text"),
+        ]),
+    ])
+    img.save(os.path.join(OUT, "ace_elevenlabs_config.png"))
+    print("  ace_elevenlabs_config.png")
+
     # 5. ElevenLabsTTSComponent
     img = draw_config_panel("ElevenLabs TTS", [
         ("Configuration", [

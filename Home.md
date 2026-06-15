@@ -32,6 +32,13 @@ Installing FANTASIA is a three-step process:
 
    The script is idempotent (already-present files are size-checked and skipped), uses only `curl` and `tar` (both built into Windows 10+ and standard on Linux/macOS), and accepts opt-outs if you don't want everything: `--runtime-only` skips the build deps, `--model-only`, `--gpu-only`, and `--deps-only` fetch just one group, and `--force` re-downloads everything.
 
+   For Audio2Face lip-sync (Windows only) there is an additional opt-in:
+
+   * `bootstrap.bat --ace` -- fetch the default groups **plus** NVIDIA's ACE/Audio2Face bundle (`nv-ace-reference-ue57-full.tar.gz`, ~656 MB) and print the manual MetaHuman setup steps.
+   * `bootstrap.bat --ace-only` -- fetch just the ACE bundle.
+
+   The ACE bundle lands in `FANTASIA/ACE-UE57-Bundle/` (gitignored, never tracked) and is NVIDIA's `NV_ACE_Reference` plugin recompiled for UE 5.7 with the Audio2Face runtime and models. See [Audio2Face lip-sync (FANTASIAACE)](#audio2face-lip-sync-fantasiaace) below for what to do with it.
+
    This is a change from earlier 2.0 builds, where these artifacts were tracked in LFS. They moved out of LFS into the Release so that the bandwidth quota for public-repo Releases (much more generous than for LFS) covers the heavy downloads. The end-user experience is the same: clone, run bootstrap, copy into your project.
 
 3. **Copy the plugin into your project.** Copy the `FANTASIA` folder into the `Plugins` folder under your Unreal project's root. If you are not using other project-specific plugins, you may have to create the `Plugins` folder yourself.
@@ -124,10 +131,12 @@ Audio2Face lip-sync is provided by the optional **FANTASIAACE** companion plugin
 
 To enable Audio2Face:
 
-1. **Install NVIDIA's ACE Reference plugin** ([NV_ACE_Reference](https://developer.nvidia.com/ace)) into your project or engine.
-2. **Install the FANTASIAACE plugin** into your project's `Plugins/` folder, alongside `FANTASIA`. FANTASIAACE hard-depends on both FANTASIA and `NV_ACE_Reference`.
-3. Use the **UACERESTTTSComponent** (from FANTASIAACE) in place of a plain `RESTTTSComponent` / `ElevenLabsTTSComponent` wherever you want lip-sync.
+1. **Fetch NVIDIA's ACE bundle.** Run `bootstrap.bat --ace` (Windows; ACE/Audio2Face is Win64-only). The script downloads NVIDIA's `NV_ACE_Reference` plugin recompiled for UE 5.7 -- A2F runtime, models, TensorRT, the `.uplugin` -- into `FANTASIA/ACE-UE57-Bundle/NV_ACE_Reference/` and prints the manual MetaHuman setup steps. If you ran `bootstrap.bat` with no flags in step 2 of the install above, run `bootstrap.bat --ace-only` to add just the ACE bundle now.
+2. **Move `NV_ACE_Reference` into your project's `Plugins/` folder**, alongside `FANTASIA` and `FANTASIAACE`. (It is intentionally fetched into a staging directory so the user can choose where it lives.)
+3. **Install the FANTASIAACE plugin** into your project's `Plugins/` folder, alongside `FANTASIA`. FANTASIAACE hard-depends on both FANTASIA and `NV_ACE_Reference`.
+4. **Enable** `FANTASIA`, `FANTASIAACE`, and `NV_ACE_Reference` in your project, add a MetaHuman, and follow the manual setup steps the bootstrap printed.
+5. Use the **UACERESTTTSComponent** (from FANTASIAACE) -- or the dedicated **UACEElevenLabsTTSComponent** if you want ElevenLabs + lip-sync in one component -- wherever you want lip-sync.
 
-See the [Animation](https://github.com/antori82/FANTASIA/wiki/Animation) page for details on `UACERESTTTSComponent`.
+See the [Animation](https://github.com/antori82/FANTASIA/wiki/Animation) page for details on `UACERESTTTSComponent` and `UACEElevenLabsTTSComponent`.
 
 > **What changed in 2.0**: previously, ACE support was a compile-time flag (`FANTASIA_WITH_ACE`) baked into a single DLL, so enabling lip-sync meant converting your project to C++ and recompiling the plugin against a project that listed ACE. FANTASIA 2.0 makes lip-sync a pluggable extension instead -- install the FANTASIAACE companion plugin and you are done, no rebuild required. Likewise, GPU Whisper is now a drop-in DLL rather than a custom plugin build. This is the "Core plus add-ons" direction the 1.x wiki anticipated.
