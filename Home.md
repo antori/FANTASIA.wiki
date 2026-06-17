@@ -15,35 +15,49 @@ FANTASIA provides components for:
 
 # Installation
 
-Installing FANTASIA is a three-step process:
+FANTASIA is distributed prebuilt — for most users, no compilation is required.
 
-1. **Clone the repository with Git LFS.** A small set of prebuilt binaries lives in LFS (`*.dll`, `*.lib`, `*.a`, `*.so`, `*.dylib`, `*.bin`, routed by `.gitattributes`). Install [Git LFS](https://git-lfs.com/), then run `git lfs install` once per machine **before** cloning. A clone without LFS, or the GitHub "Code → Download ZIP" archive, leaves these files as ~130-byte text pointers instead of real binaries, and the plugin will fail to load. Fix an existing clone with `git lfs pull`.
+1. **Make sure your project has a `Plugins/` folder.** If it does not, create one at the project root.
 
-2. **Run the bootstrap script.** From inside the plugin folder (`Plugins/FANTASIA/FANTASIA`), run:
+2. **Clone FANTASIA and FANTASIAACE into `Plugins/` with Git LFS.** A small set of prebuilt binaries lives in LFS (`*.dll`, `*.lib`, `*.a`, `*.so`, `*.dylib`, `*.bin`, routed by `.gitattributes`). Install [Git LFS](https://git-lfs.com/) and run `git lfs install` once per machine **before** cloning. A clone without LFS, or the GitHub "Code → Download ZIP" archive, leaves these files as ~130-byte text pointers instead of real binaries and the plugin will fail to load. Fix an existing clone with `git lfs pull`.
+
+3. **Run the bootstrap script.** From inside `Plugins/FANTASIA/FANTASIA/`, run:
 
    * `bootstrap.bat` on Windows
    * `bootstrap.sh` on Linux/macOS
 
-   With no arguments the script fetches everything FANTASIA needs at runtime or build time from the [`runtime-v2.0` GitHub Release](https://github.com/antori82/FANTASIA/releases/tag/runtime-v2.0):
+   **By default the script installs everything** needed for a typical interactive MetaHuman, fetched from the [`runtime-v2.0` GitHub Release](https://github.com/antori82/FANTASIA/releases/tag/runtime-v2.0). On Windows, the default pulls:
 
-   * the default Whisper model (`Resources/ggml-large-v3-turbo-q5_0.bin`, ~574 MB)
-   * the GPU Whisper stack -- `fantasia_whisper_cuda.dll`, the `ggml-*` backends, and the NVIDIA CUDA 13 runtime DLLs (~540 MB, used only if you switch `Backend` to `GPU`)
+   * the default Whisper ASR model (`Resources/ggml-large-v3-turbo-q5_0.bin`, ~574 MB)
+   * the GPU Whisper stack -- `fantasia_whisper_cuda.dll`, the `ggml-*` backends, and the NVIDIA CUDA 13 runtime DLLs (~540 MB, used when you switch `Backend` to `GPU`)
    * the Win64 build-time static libraries -- aGrUM, gRPC, OpenSSL (~330 MB, only needed if you recompile the plugin from C++)
+   * the **NVIDIA ACE A2F runtime** (~656 MB) plus the ready-to-use **"Mark"** (~1.5 GB) and **"James"** (~1.5 GB) sample MetaHuman characters, all recompiled for UE 5.7 (`NV_ACE_Reference`, `NvAudio2FaceMark`, `NvAudio2FaceJames`)
 
-   The script is idempotent (already-present files are size-checked and skipped), uses only `curl` and `tar` (both built into Windows 10+ and standard on Linux/macOS), and accepts opt-outs if you don't want everything: `--runtime-only` skips the build deps, `--model-only`, `--gpu-only`, and `--deps-only` fetch just one group, and `--force` re-downloads everything.
+   Because the bootstrap runs from **inside** your project's `Plugins/` tree, the NVIDIA plugins are **placed automatically** next to `FANTASIA` -- no manual move. If a plugin with the same name is already in `Plugins/` (e.g. a Marketplace install of `NV_ACE_Reference`), the bootstrap skips it rather than clobbering it. Pass `--enable-plugins` to also flip the whole FANTASIA stack on in your project's `.uproject` (a `.uproject.bak` is written first). The script is idempotent (already-present files are size-checked and skipped) and uses only `curl` and `tar` (both built into Windows 10+ and standard on Linux/macOS).
 
-   For Audio2Face lip-sync (Windows only) there is an additional opt-in:
+4. **Launch Unreal Engine.** The plugins appear in the **Plugins** list -- already enabled if you used `--enable-plugins`, otherwise tick them on in the Plugins panel.
 
-   * `bootstrap.bat --ace` -- fetch the default groups **plus** NVIDIA's ACE/Audio2Face bundle (`nv-ace-reference-ue57-full.tar.gz`, ~656 MB) and print the manual MetaHuman setup steps.
-   * `bootstrap.bat --ace-only` -- fetch just the ACE bundle.
+> If you run the bootstrap from a **standalone clone** (not yet inside a project's `Plugins/`), it can't find a `Plugins/` ancestor to install into, so the NVIDIA plugins stay staged in `FANTASIA/NVIDIA-UE57-Bundle/`. Move those three folders into your `Plugins/` yourself and continue.
 
-   The ACE bundle lands in `FANTASIA/ACE-UE57-Bundle/` (gitignored, never tracked) and is NVIDIA's `NV_ACE_Reference` plugin recompiled for UE 5.7 with the Audio2Face runtime and models. See [Audio2Face lip-sync (FANTASIAACE)](#audio2face-lip-sync-fantasiaace) below for what to do with it.
+Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=2&ab_channel=FANTASIA) for an example.
 
-   This is a change from earlier 2.0 builds, where these artifacts were tracked in LFS. They moved out of LFS into the Release so that the bandwidth quota for public-repo Releases (much more generous than for LFS) covers the heavy downloads. The end-user experience is the same: clone, run bootstrap, copy into your project.
+## Bootstrap opt-out flags
 
-3. **Copy the plugin into your project.** Copy the `FANTASIA` folder into the `Plugins` folder under your Unreal project's root. If you are not using other project-specific plugins, you may have to create the `Plugins` folder yourself.
+Default behaviour is "install everything". Use these to skip parts:
 
-If everything goes well, you should see FANTASIA listed as active in the Plugins menu in your Unreal project. Check out the [video](https://www.youtube.com/watch?v=157Ff0TReDU&list=PLghj5cIn1M602kQSuGWmvFzw8MEsVyigT&index=2&ab_channel=FANTASIA) for an example.
+- `--no-gpu` -- skip the CUDA GPU Whisper stack.
+- `--no-deps` -- skip the build-time static libs (Blueprint-only users who never recompile FANTASIA from C++).
+- `--no-ace` -- skip the NVIDIA ACE A2F runtime (`NV_ACE_Reference`).
+- `--no-mark` / `--no-james` -- skip one sample character.
+- `--no-characters` -- skip both Mark and James (keeps the ACE runtime).
+- `--no-nvidia` -- skip ACE + Mark + James entirely (use this if you don't want Audio2Face lip-sync).
+- `--minimal` -- Whisper model only (no GPU stack, no deps, no NVIDIA components).
+- `--enable-plugins` -- after fetching, enable FANTASIA, FANTASIAACE, NV_ACE_Reference, NvAudio2FaceMark, and NvAudio2FaceJames in your project's `.uproject`. A `.uproject.bak` is written first.
+- `--force` -- re-download even if files are already present.
+
+> **A note on size**: a default fetch pulls roughly 5 GB of binaries, dominated by the two sample characters (~3 GB combined). If you don't need MetaHuman lip-sync, `bootstrap.bat --no-nvidia` keeps the install under 1.5 GB and copying only the `FANTASIA` folder into your project is enough.
+
+> **DLSS / Streamline** are deliberately **not** bundled -- NVIDIA's RTX SDK license forbids standalone redistribution, and they aren't required for lip-sync. Install them from the Epic Marketplace if you want the rendering-performance boost.
 
 The features that used to require a plugin recompile -- GPU-accelerated Whisper and NVIDIA Audio2Face lip-sync -- no longer do, as of FANTASIA 2.0. See the sections below.
 
@@ -105,13 +119,7 @@ If you ran the bootstrap script during installation, the prebuilt GPU stack is a
 
 If `fantasia_whisper_cuda.dll` is missing or cannot link on the target machine, the subsystem automatically falls back to CPU with a warning, so this is always safe to leave on.
 
-If you skipped the bootstrap or ran it with `--runtime-only` / `--model-only` and now want GPU support, just rerun:
-
-```
-bootstrap.bat --gpu-only
-```
-
-(or `bootstrap.sh --gpu-only` on Linux/macOS).
+If you ran the bootstrap with `--no-gpu` or `--minimal` and now want GPU support, simply rerun `bootstrap.bat` / `bootstrap.sh` -- it will pick up the missing GPU artifacts on the next pass.
 
 ### Compatibility and the build-it-yourself fallback
 
@@ -127,16 +135,20 @@ This requires the NVIDIA CUDA Toolkit, CMake 3.24+, and Visual Studio 2022 (or t
 
 ## Audio2Face lip-sync (FANTASIAACE)
 
-Audio2Face lip-sync is provided by the optional **FANTASIAACE** companion plugin. The core FANTASIA plugin has no ACE dependency and loads on any system; install FANTASIAACE only when you want lip-sync.
+Audio2Face lip-sync is provided by the optional **FANTASIAACE** companion plugin. The core FANTASIA plugin has no ACE dependency and loads on any system; pull in FANTASIAACE only when you want lip-sync.
 
-To enable Audio2Face:
+If you ran the default `bootstrap.bat`, lip-sync is already set up: the script fetched NVIDIA's `NV_ACE_Reference` (the A2F runtime, models, TensorRT) plus the ready-to-use **Mark** and **James** MetaHuman characters, all recompiled for UE 5.7, and auto-placed them in your project's `Plugins/` folder. If you passed `--enable-plugins`, the stack is also already turned on in your `.uproject`.
 
-1. **Fetch NVIDIA's ACE bundle.** Run `bootstrap.bat --ace` (Windows; ACE/Audio2Face is Win64-only). The script downloads NVIDIA's `NV_ACE_Reference` plugin recompiled for UE 5.7 -- A2F runtime, models, TensorRT, the `.uplugin` -- into `FANTASIA/ACE-UE57-Bundle/NV_ACE_Reference/` and prints the manual MetaHuman setup steps. If you ran `bootstrap.bat` with no flags in step 2 of the install above, run `bootstrap.bat --ace-only` to add just the ACE bundle now.
-2. **Move `NV_ACE_Reference` into your project's `Plugins/` folder**, alongside `FANTASIA` and `FANTASIAACE`. (It is intentionally fetched into a staging directory so the user can choose where it lives.)
-3. **Install the FANTASIAACE plugin** into your project's `Plugins/` folder, alongside `FANTASIA`. FANTASIAACE hard-depends on both FANTASIA and `NV_ACE_Reference`.
-4. **Enable** `FANTASIA`, `FANTASIAACE`, and `NV_ACE_Reference` in your project, add a MetaHuman, and follow the manual setup steps the bootstrap printed.
-5. Use the **UACERESTTTSComponent** (from FANTASIAACE) -- or the dedicated **UACEElevenLabsTTSComponent** if you want ElevenLabs + lip-sync in one component -- wherever you want lip-sync.
+If you opted out (`--no-nvidia`, `--no-ace`, or `--minimal`) and now want lip-sync, rerun `bootstrap.bat` without those flags -- the script will fetch the missing artifacts and auto-place them. On a standalone clone, the NVIDIA plugins stage into `FANTASIA/NVIDIA-UE57-Bundle/` instead and the bootstrap prints the manual-move steps.
+
+Once the plugins are in place:
+
+1. **Enable** `FANTASIA`, `FANTASIAACE`, `NV_ACE_Reference`, and one of `NvAudio2FaceMark` / `NvAudio2FaceJames` in your project (or use the `--enable-plugins` shortcut).
+2. **Add a MetaHuman.** The bundled `Mark` and `James` characters are ready to use; for your own character, import a MetaHuman via MetaHuman Creator / Fab / Quixel Bridge.
+3. Use the **UACERESTTTSComponent** (from FANTASIAACE) -- or the dedicated **UACEElevenLabsTTSComponent** if you want ElevenLabs + lip-sync in one component -- in your character Blueprint.
 
 See the [Animation](https://github.com/antori82/FANTASIA/wiki/Animation) page for details on `UACERESTTTSComponent` and `UACEElevenLabsTTSComponent`.
+
+> The recompiled NVIDIA plugins target UE 5.7 (the official Marketplace build is 5.6 only). They are redistributed in good faith for this non-commercial academic project with all NVIDIA license texts retained -- see `NVIDIA-UE57-Bundle/NV_ACE_Reference/README-FANTASIA-UE5.7-bundle.txt`.
 
 > **What changed in 2.0**: previously, ACE support was a compile-time flag (`FANTASIA_WITH_ACE`) baked into a single DLL, so enabling lip-sync meant converting your project to C++ and recompiling the plugin against a project that listed ACE. FANTASIA 2.0 makes lip-sync a pluggable extension instead -- install the FANTASIAACE companion plugin and you are done, no rebuild required. Likewise, GPU Whisper is now a drop-in DLL rather than a custom plugin build. This is the "Core plus add-ons" direction the 1.x wiki anticipated.

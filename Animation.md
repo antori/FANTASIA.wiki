@@ -53,4 +53,6 @@ This is the simplest path to a talking, lip-syncing avatar: pick a MetaHuman, dr
 
 ## Installation
 
-FANTASIAACE requires NVIDIA's `NV_ACE_Reference` plugin. The easiest way to fetch it is `bootstrap.bat --ace` from inside the plugin folder, which downloads NVIDIA's plugin recompiled for UE 5.7 into `FANTASIA/ACE-UE57-Bundle/NV_ACE_Reference/` and prints the manual MetaHuman setup steps. See the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for the full flow, and NVIDIA's [ACE documentation](https://docs.nvidia.com/ace/latest/index.html) for the Audio2Face service itself.
+FANTASIAACE requires NVIDIA's `NV_ACE_Reference` plugin. The default `bootstrap.bat` (run from `Plugins/FANTASIA/FANTASIA/`) fetches `NV_ACE_Reference` plus the ready-to-use `NvAudio2FaceMark` and `NvAudio2FaceJames` sample MetaHumans -- all recompiled for UE 5.7 -- and **auto-places them next to FANTASIA** in your project's `Plugins/` folder. Pass `--enable-plugins` to also turn the whole stack on in your `.uproject`.
+
+If you only need the core FANTASIA plugin without lip-sync, run `bootstrap.bat --no-nvidia` to skip these downloads. See the [Installation](https://github.com/antori82/FANTASIA/wiki#installation) page for the full flow and the opt-out matrix, and NVIDIA's [ACE documentation](https://docs.nvidia.com/ace/latest/index.html) for the Audio2Face service itself.
