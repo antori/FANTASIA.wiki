@@ -2,7 +2,8 @@
 [%collapsible]
 ====
 . link:https://github.com/antori82/FANTASIA/wiki#introduction[Introduction] +
-. link:https://github.com/antori82/FANTASIA/wiki#installation[Installation]
+. link:https://github.com/antori82/FANTASIA/wiki#installation[Installation] +
+. link:https://github.com/antori82/FANTASIA/wiki/Verifying-the-installation[Verifying the installation]
 ====
 
 .Automatic Speech Recognition
